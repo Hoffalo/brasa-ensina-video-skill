@@ -7,6 +7,18 @@ paises baratos G45 Abertura). Reference renders (in this folder): `standard_layo
 (sections marked LEGACY below are history only). Text rules (capitalisation, italics only on foreign terms,
 no Lato Black in sentences), margins and SFX rules still apply.
 
+## 0. Theme per series (user, 2026-12-20)
+Same STANDARD for every series; only the theme colour changes. Yellow `[1,0.8,0.01]` and off-white stay in both.
+| Series | BG ramp (dark → light) | Card/pill/globe fill, dark strokes, highlighted-pill text |
+|---|---|---|
+| BRASA Ensina | green: Verde Escuro #03571A → #009F00 | dark green `[0.02, 0.25, 0.07]` |
+| **Trilhas de GG** (Gente & Gestão videoaulas) | **blue**: `[0.043, 0.086, 0.31]` (#0B164F) → `[0.08, 0.33, 0.82]` (#1454D1) | dark blue `[0.03, 0.07, 0.25]` |
+For a Trilhas comp, swap every green in this file for the blue column (BG ramp, 55 % card fill, globe disc, pin
+strokes, pills, spotlight), and use the `Glow Colors = A & B Colors` rule as written (never Original Colors on blue
+either). Vinheta: AE comp "TRILHAS GG Vinheta Horizontal" (Animações Gráficas BRASA.aep, built from the BRASA Ensina
+vinheta: "TRILHAS" in Lato Black + "GENTE & GESTÃO" on blue) and sequence "Vinheta Trilhas GG" in
+`Documents\Projetos\BRASA\IV Nova\Animações.prproj` (with its SFX).
+
 ## 1. Layout (all numbers in screen px at the final camera rest, 1920x1080)
 - **Two zones.** LEFT column starts at x = 150: title, subtitle, then the stack of cards, all on ONE left edge.
   RIGHT zone: one visual, centred in the space between the column's right edge + 90 px and x = 1770.

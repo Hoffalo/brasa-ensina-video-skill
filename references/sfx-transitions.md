@@ -8,6 +8,16 @@
 - **Import:** use `import_media` with binName "sfx" / "transicoes". If import fails, ask the user to import.
 - **Bins:** music, sfx, motion graphics, transicoes, other sequences.
 
+## Vinheta SFX (Animações.prproj, `Documents\Projetos\BRASA\IV Nova\`)
+Every BRASA vinheta shares the same opening sounds, then each series gets its own reveal. Keep the shared ones
+identical (same files, times, in-points, 0 dB) and make only the reveal unique:
+- Shared: `351256 deep-whoosh-1` at 0.000 (source in 0.117, to 3.033; conferences cut it at their reveal, 2.117) and
+  `447807 swosh 2` 0.483–2.050. When the vinheta exits with the mask wipe (~3.93 s), `351259 deep-whoosh-2` at 3.767
+  to 5.750.
+- Reveal: BRASA Ensina = UI Click (+5.6 dB, 2.450) + Collect Item Digital Jingle + Musical 18 (2.333). BSA26 = click +
+  synth woosh (2.117). BSE26 = guitar strum + castanets/pasodoble (Spain). **Trilhas de GG = UI Click (+5.6 dB,
+  2.450) + Musical 08 (2.333, full 2.24 s) + marimba ahh (2.567, as "GENTE & GESTÃO" lands).**
+
 ## Track layout
 - **Follow the user's existing layout when the cut already has one** (bolsas eua: V1 host, V2 graphics + cards,
   V3 vinheta, V4 CRT TRs, A1 voice, A3 vinheta, A4 music, SFX on new A5–A7). The list below is the default.

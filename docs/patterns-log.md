@@ -469,3 +469,8 @@ Align wooshes by their measured energy PEAK (not file start); trim jingles to ~0
   effect doesn't work through it. tooling.md "AE fallback", SKILL.md setup, README. (Briefly made primary, reverted
   the same day at the user's request.)
 - **Hagrid banned (user):** Lato Black everywhere (commit 78fec55).
+- **Trilhas theme = blue (user):** the trilhas de GG use THE STANDARD with a blue BG/fills instead of green
+  (graphics-style.md §0). New vinheta "TRILHAS GG Vinheta Horizontal" (AE) + sequence "Vinheta Trilhas GG" (Premiere)
+  with the shared vinheta sounds kept identical and a unique reveal (Musical 08 + marimba). sfx-transitions.md.
+- **AE comp import works from ExtendScript:** `app.project.importAEComps(aepPath, [compNames], bin)` through Premiere's
+  execute_extendscript imported a comp (so "no MCP tool imports AE comps" has a workaround). tooling.md.

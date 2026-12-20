@@ -100,7 +100,9 @@ scripts. Return to the bridge as soon as it works again.
 - **Offline comps after a folder rename:** once the user re-imports, list the timeline clips whose projectItem is
   offline, remove them, and place the new items at the same start + source in/out with `add_to_timeline_batch`
   (linkAudio false). Verify with export_frame.
-- **No MCP tool** imports AE comps or applies user effect presets. The user does both.
+- **AE comps CAN be imported with ExtendScript** (no dedicated MCP tool): `app.project.importAEComps(aepPath,
+  [compName, ...], app.project.rootItem)` in `execute_extendscript` (escape accents as \u00e7 etc.; the .aep must be
+  saved). No MCP tool applies user effect presets: the user does that.
 - **Clip names lie:** they can drift from the comp names. Identify the real comp via the gzipped .prproj
   (dynamic-link ImporterPrefs → comp GUID) when it matters.
 - **Timelines from XML:** generate FCP7 XML (`make_xml.py`) → `import_fcp_xml` creates a new sequence linked to the

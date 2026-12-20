@@ -13,8 +13,8 @@ description: >
 Three steps, each ending in a CHECKPOINT where you STOP and wait for the user. Never run past a checkpoint.
 
 **Inputs from the user:** raw footage (Canon `T19A57xx.MOV`, or iPhone `IMG_xxxx.MOV`), the script (PDF), optionally
-a transcription. Videos that are not BRASA Ensina (e.g. trilhas de GG) follow the same workflow without the BRASA
-Ensina vinheta/branding.
+a transcription. Videos that are not BRASA Ensina follow the same workflow with their own theme: the **trilhas de GG
+are BLUE** (blue BG and blue fills instead of green, their own vinheta "Vinheta Trilhas GG"); graphics-style.md §0.
 **One .aep per episode:** if graphics for the episode live in other .aep files, merge them into the episode .aep
 (import project → keep the comps + dependencies → rename, e.g. "G38m …") and tell the user to re-link those clips.
 **Episode folder:** `Documents\Projetos\BRASA\BRASA Ensina\<episode>\` holds the .prproj, the episode's own .aep (every
