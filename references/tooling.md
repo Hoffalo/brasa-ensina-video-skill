@@ -129,8 +129,6 @@ empty). Route used for Trilhas GG (2026-12-21):
    the script and the BRASA rules (BRASA in caps, exact product names such as Programa de Mentorias BRASA, Brazilian
    spelling, 1.000). Do not rewrite improvised speech into the script's wording. List every guess in `TO_CHECK`.
 3. `scripts/build_prtranscript.py seq.json corrected.py out.prtranscript out.srt`: keeps each matching word's
-   timing and spreads replaced words over the span they replace. The user imports the .prtranscript in the Text panel
-   (Transcript > ··· > Import transcript); the .srt can become a caption track with `create_caption_track`.
-Recurring mishears in this speaker's audio: BRASA → "praça"/"Brasil"/"abraço"/"base"; Slack → "leque";
-time-blocking → "Time Black"; deep work → "Deep Porco"/"dia"; OKR → "querer"/"olhar"/[inaudível]; milestones →
-"mais tons"; info session → "informação"; zelo → "gelo"; posts → "esportes"/"Sobras".
+   timing and spreads replaced words over the span they replace. Importing the .prtranscript back into the Text panel
+   did NOT replace the transcript (user, 2026-12-21), so go straight to captions: the .srt becomes a caption track
+   with `create_caption_track`. Mishears vary from video to video: correct each one from its own script.
