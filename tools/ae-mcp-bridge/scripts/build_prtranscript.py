@@ -61,13 +61,13 @@ json.dump({"language": "pt-pt", "segments": segments, "speakers": [{"id": SPEAKE
           open(sys.argv[3], "w", encoding="utf-8"), ensure_ascii=False)
 
 
-# captions (SRT): up to 2 lines x 42 chars, break at sentence ends and long pauses
+# captions (SRT): ONE line per block (user rule), up to MAX chars, break at clause ends and long pauses
 def ts(x):
     h, r = divmod(x, 3600); m, s = divmod(r, 60)
     return "%02d:%02d:%02d,%03d" % (h, m, int(s), round((s - int(s)) * 1000) % 1000)
 
 
-MAX = 84          # two lines of 42
+MAX = 42          # captions are ALWAYS one line (user rule); ~42 characters per block
 BREAK_BEFORE = {"e", "que", "com", "para", "mas", "ou", "quando", "porque", "se", "como", "onde", "então", "até", "sem"}
 NO_END = {"o", "a", "os", "as", "de", "da", "do", "das", "dos", "seu", "sua", "seus", "suas", "um", "uma", "no", "na",
           "em", "à", "ao", "e", "que", "com", "para", "por", "pelo", "pela", "nos", "nas"}
@@ -92,6 +92,10 @@ for t, st, d in cues:
                 if (cur[k][0].lower() in BREAK_BEFORE and cur[k - 1][0].lower() not in NO_END
                         and len(text_of(cur[:k])) > MAX / 3):
                     cut = k; break
+        if cut is None and gap <= 0.6:          # last resort: never end a caption on an article/preposition
+            cut = len(cur)
+            while cut > 1 and cur[cut - 1][0].lower() in NO_END:
+                cut -= 1
         if cut and gap <= 0.6:
             blocks.append(cur[:cut]); cur = cur[cut:]
         else:
@@ -105,14 +109,6 @@ ae = []
 with open(sys.argv[4], "w", encoding="utf-8") as f:
     for n, b in enumerate(blocks, 1):
         line = " ".join(x[0] for x in b)
-        if len(line) > 42:   # two balanced lines
-            words = line.split(); best = None
-            for k in range(1, len(words)):
-                l1, l2 = " ".join(words[:k]), " ".join(words[k:])
-                score = (abs(len(l1) - len(l2)) + (0 if len(l1) <= 42 and len(l2) <= 42 else 1000)
-                         + (25 if words[k - 1].lower() in NO_END else 0) - (12 if re.search(r"[,;:.!?]$", words[k - 1]) else 0))
-                best = min(best or (score, l1, l2), (score, l1, l2))
-            line = best[1] + "\n" + best[2]
         end = b[-1][1] + b[-1][2]
         if n < len(blocks):
             end = min(end + 0.3, blocks[n][0][1])

@@ -131,13 +131,14 @@ empty). Route used for Trilhas GG (2026-12-21):
 3. `scripts/build_prtranscript.py seq.json corrected.py out.prtranscript out.srt`: keeps each matching word's
    timing and spreads replaced words over the span they replace. Importing the .prtranscript back into the Text panel
    did NOT replace the transcript (user, 2026-12-21), so go straight to captions. Mishears vary from video to video:
-   correct each one from its own script. Caption blocks: 2 lines x 42, broken at clause ends or before conjunctions,
-   never ending a line on an article/preposition; the script also writes them as out.json.
+   correct each one from its own script. **Captions are ALWAYS ONE LINE** (user rule): blocks of up to 42 characters,
+   broken at clause ends or before conjunctions, never ending on an article/preposition; the script also writes them
+   as out.json.
 4. Captions are built in AE, because Premiere's caption styling is not scriptable: `scripts/mk_captions.jsx` with
    `$.global.CAP = {file: out.json, name, w, h, fps, dur, font, size, leading, bottom, stroke, folder}` makes one comp
    with one text layer per block (sequence-sized comp, so it sits at 100 %). Style the user asked for: Lato Italic
    (`Lato-Italic`), white, black 4 px border = AE stroke 8 under the fill. Bottom-anchored at 1365 px in a 1440 frame
-   (2560x1440: size 66, leading 80) to stay under the graphics' bottom labels. Import with `importAEComps` and place
+   (2560x1440: size 66) to stay under the graphics' bottom labels. Import with `importAEComps` and place
    on a new top video track over the whole sequence.
    - Rebuilds reuse the same comp (layers cleared), so the Dynamic Link stays valid. After a rebuild Premiere keeps
      showing the cached render until `projectItem.refreshMedia()` is called on the comp's item.
