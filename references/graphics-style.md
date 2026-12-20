@@ -75,6 +75,16 @@ Baselines: everything is aligned by the text layer ORIGIN (baseline), never by g
 - More moves only when the comp genuinely changes topic (a second section, a new argument). Moves between Premiere
   visits happen while the graphic is off screen. Pins/events that would happen before the camera arrives are
   moved to the arrival (never animate off screen).
+- **An entrance happens where the camera sees it, and only once the camera sees it** (user, 2026-12-20). For every
+  element, check its bounding box against the CURRENT camera frame at each of its keys. Exactly one of these must hold:
+  (a) it is fully inside the frame from its first key, and its entrance (flip, drop, pop) plays there;
+  (b) it is fully outside the frame until the move starts and enters WITH the move (slide/fade during the 0.7 s), no
+      separate drop or flip, because nobody saw it arrive;
+  (c) its entrance plays during the move.
+  Never: an element sitting partly inside the title shot (an edge or corner showing next to the title) while it
+  drops/flips in before the camera moves. T6 shipped with the checklist panel dropping at 0.3 s while its edge was
+  already in the title shot. Measure it: in the title-shot frame, nothing but the title block may be on screen
+  (anything else showing, even a 5 px corner, fails the check).
 - **Parallax:** the title sits on z −180 (in front). When the camera is off-centre (title shot), parallax shifts it
   away from the subtitle's left edge, so the builder keys the title's x to share the subtitle's left edge in the
   title shot and slides it back during the move. Anything on another z plane that must share an edge gets the same
@@ -97,8 +107,8 @@ Baselines: everything is aligned by the text layer ORIGIN (baseline), never by g
 ## 7. Verify before showing (every comp)
 - Render with throwaway warm-up frames first (the first 1–2 frames of a `shots.sh` run come out black/incomplete),
   then: the title shot (~1.0 s), mid-move, just after the move, and the fully built end frame.
-- Check each frame: left edges shared and on the 150 px line, nothing within the margins, nothing peeking from
-  off-screen, labels centred in label cards, baselines equal across sibling cards, no empty frame while waiting.
+- Check each frame: the title shot shows ONLY the title block (no card or panel edge), left edges shared and on
+  the 150 px line, nothing within the margins, nothing peeking from off-screen, labels centred in label cards, baselines equal across sibling cards, no empty frame while waiting.
 - `audit_layout.py` (ignore the globe's flat-ring bbox false positive). Then plan SFX from the FINAL animation.
 
 ## 8. Mistakes made on Onde aplicar: never again
@@ -116,6 +126,8 @@ Baselines: everything is aligned by the text layer ORIGIN (baseline), never by g
 9. A framing patch written but never applied, then reported as done: run every patch, and render to confirm.
 10. Camera arriving before its content (1.5 s of empty frame); SFX planned before the animation was final;
     transitions other than TR 01–15.
+11. (Trilhas GG T6) A side panel dropping in at 0.3 s, before the move, with its edge already in the title shot:
+    an entrance nobody can see, and a corner peeking next to the title. Visuals now enter with the move.
 
 ## Choosing what gets a graphic
 - Plan HOST vs GRAPHIC beats as a table of sequence ranges before building anything. Graphics run only while their

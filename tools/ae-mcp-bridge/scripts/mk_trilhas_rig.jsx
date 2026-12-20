@@ -1,5 +1,5 @@
-// Trilhas GG template comps: 1920x1080 60 fps, blue house BG (Ramp + faint Grid, 3D, far), faint trilha art
-// (dashed trail + flags) on the BG plane, and the house camera rig (Null at [960,540,-2000] + Camera at [0,0,-1400]).
+// Trilhas GG template comps: 1920x1080 60 fps, blue house BG (Ramp + faint Grid, 3D, far), optional faint trilha art
+// (bgArt:true; rejected by the user, off by default), and the house camera rig (Null at [960,540,-2000] + Camera at [0,0,-1400]).
 // $.global.RIG = {comps:[{name, dur}], folder}
 (function(){
 var R=$.global.RIG, out=[], ZOOM=2344.5466, P=[960,540,-2000], CAMOFF=1400;
@@ -19,7 +19,8 @@ for(var n=0;n<R.comps.length;n++){
   var grid=bg.property("ADBE Effect Parade").addProperty("ADBE Grid");
   try{grid.property("Size From").setValue(2);}catch(e){} try{grid.property("Width").setValue(28);}catch(e){} try{grid.property("Border").setValue(1.2);}catch(e){}
   try{grid.property("Color").setValue([1,1,1,1]);}catch(e){} try{grid.property("Opacity").setValue(9);}catch(e){} try{grid.property("Blending Mode").setValue(2);}catch(e){}
-  // faint trilha art on the BG plane (screen-px design, converted to that plane)
+  // faint trilha art on the BG plane: OFF by default (user 2026-12-20: "take the trail drawing off the background")
+  if(R.bgArt){
   var zt=ZB-10, kt=K(zt), pts=[[80,980],[520,760],[900,900],[1300,520],[1660,420],[1880,120]];
   var tr=c.layers.addShape(); tr.name="BG trilha"; tr.threeDLayer=true; tr.property("ADBE Transform Group").property("ADBE Anchor Point").setValue([0,0,0]); tr.property("ADBE Transform Group").property("ADBE Position").setValue([960,540,zt]);
   var vc=tr.property("ADBE Root Vectors Group").addProperty("ADBE Vector Group").property("ADBE Vectors Group"), sh=new Shape(), v=[], it=[], ot=[];
@@ -35,6 +36,7 @@ for(var n=0;n<R.comps.length;n++){
     g.addProperty("ADBE Vector Graphic - Fill").property("ADBE Vector Fill Color").setValue(TRAIL);
     F.property("ADBE Transform Group").property("ADBE Anchor Point").setValue([0,0,0]); F.property("ADBE Transform Group").property("ADBE Position").setValue([960+(ends[f][0]-960)*kt,540+(ends[f][1]-540)*kt,zt-2]);
     F.property("ADBE Transform Group").property("ADBE Opacity").setValue(22);}
+  }
   // camera rig
   var nul=c.layers.addNull(cfg.dur); nul.name="Camera Null"; nul.threeDLayer=true; nul.property("ADBE Transform Group").property("ADBE Anchor Point").setValue([0,0,0]); nul.property("ADBE Transform Group").property("ADBE Position").setValue(P);
   var cam=c.layers.addCamera("Camera",[960,540]); cam.autoOrient=AutoOrientType.NO_AUTO_ORIENT; cam.parent=nul;

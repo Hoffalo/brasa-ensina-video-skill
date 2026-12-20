@@ -196,6 +196,8 @@ LINE 2"}}`, which centre-justifies
   "BG Trilhas" (3D solid at z 1200, scale 400 %, blue Ramp + faint white Grid 9 %), the faint trilha art on the BG
   plane ("BG trilha" dashed path + "BG bandeira 1/2", 16–22 %), and the house rig (Camera Null at [960,540,-2000],
   Camera at [0,0,-1400], zoom 2344.5466). art.jsx then fills each comp (it keeps every layer named BG*).
+- art.jsx: the side visual (panel, trail, matrix) and any card cue earlier than the move start enter WITH the camera
+  move (cue clamped to the move start; the check panel fades in during the move instead of dropping before it).
 - art.jsx takes `dark` = the theme fill ([0.03,0.07,0.25] for the trilhas) and two new visuals:
   - `trail` (`stations:[{t}]`, default = item cues): faint dashed guide, a yellow dashed trail that draws itself
     station to station (trim lands exactly on each station, lengths sampled from the beziers), numbered stations that

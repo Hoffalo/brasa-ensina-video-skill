@@ -478,3 +478,7 @@ Align wooshes by their measured energy PEAK (not file start); trim jingles to ~0
   trilha art and the grid". New `mk_trilhas_rig.jsx` (rig comps from an empty project), art.jsx `dark` theme +
   `trail` and `matrix` visuals, `mk_g0_trilhas.jsx`. Built T1–T6 + 6 G0 cards for videoaula organizacao (44 % of
   runtime). graphics-build.md "Trilhas de GG".
+- **Entrance before the camera sees it (user, 2026-12-20):** T6's checklist panel dropped in at 0.3 s with its edge
+  showing in the title shot. Rule: an element is either fully in frame for its entrance, or enters with the move;
+  the title shot shows only the title block. art.jsx clamps visual and card cues to the move start. Also removed the
+  faint BG trilha art ("não ficou muito bom"); mk_trilhas_rig.jsx keeps it behind `bgArt:true`, off by default.

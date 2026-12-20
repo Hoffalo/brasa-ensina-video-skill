@@ -132,7 +132,7 @@
         var kids = [o1.main].concat(o1.lines || []);
         for (var kq = 0; kq < kids.length; kq++) kids[kq].parent = card;
         // flip-in (G45): X rot -80 -> 0, drop from 90 px above, fade 0.2 s; children fade with it
-        var t0 = itm.t, ps = tg(card).property("ADBE Position"), fin = ps.value, k1 = K(ZC);
+        var t0 = REV ? Math.max(itm.t, REV.t0) : itm.t, ps = tg(card).property("ADBE Position"), fin = ps.value, k1 = K(ZC);
         ps.setValueAtTime(t0, [fin[0], fin[1] - 90 * k1, fin[2]]); ps.setValueAtTime(t0 + 0.35, fin);
         if (SPREAD && q1) { ps.setValueAtTime(REV.t0, fin); ps.setValueAtTime(REV.t1, [fin[0], fin[1] - q1 * SPREAD * k1, fin[2]]); }
         var xr = tg(card).property("ADBE Rotate X"); xr.setValueAtTime(t0, -80); xr.setValueAtTime(t0 + 0.35, 0);
@@ -148,7 +148,8 @@
     var colRight = X0 + Math.max(CW, sub ? widthPx(sub, ZC) : 0);
     // ---------- right visual ----------
     var V = A.visual || { type: "none" }, vx0 = Math.max(colRight + 90, 1060), vcx = (vx0 + 1920 - MX) / 2, vcy = 560;
-    var D = Math.min(560, (1920 - MX) - vx0, 1080 - 2 * MY - 60), vt = 0.3, vbx = vcx + VSH, vrect = null;
+    var D = Math.min(560, (1920 - MX) - vx0, 1080 - 2 * MY - 60), vt = REV ? REV.t0 : 0.3,   // user: the visual appears WITH the camera move, never before it (no edge peeking into the title shot)
+        vbx = vcx + VSH, vrect = null;
     function home(L) { if (!REV) return; var hp2 = tg(L).property("ADBE Position"), hv = hp2.valueAtTime(REV.t0, false), kk = K(0); hp2.setValueAtTime(REV.t0, hv); hp2.setValueAtTime(REV.t1, [hv[0] - VSH * kk, hv[1], hv[2]]); ease(hp2, 20, 100); }
     if (V.type === "globe") {
         var R = D / 2, kz = K(0), sgS = (A.signs && A.signs.spin) || 1, sgT = (A.signs && A.signs.tilt) || 1;
@@ -209,10 +210,8 @@
         }
         // panel entrance: card flip (X rot -80 -> 0, drop, fade), then a gentle float (living). It must END flat:
         // a shape layer left rotated on Y gets clipped by AE along a straight line (seen on OA4).
-        var xr2 = tg(panel).property("ADBE Rotate X"), pop = tg(panel).property("ADBE Opacity"), pp2 = tg(panel).property("ADBE Position"), pv = pp2.value, kp = K(0);
-        xr2.setValueAtTime(vt, -80); xr2.setValueAtTime(vt + 0.45, 0); pop.setValueAtTime(vt, 0); pop.setValueAtTime(vt + 0.25, 100);
-        pp2.setValueAtTime(vt, [pv[0], pv[1] - 90 * kp, pv[2]]); pp2.setValueAtTime(vt + 0.45, pv);
-        ease(xr2, 40, 90); ease(pop, 40, 90); ease(pp2, 40, 90); home(panel);
+        // entrance (user, 2026-12-20): no drop/flip before the camera moves; it fades in while it slides home WITH the move
+        var pop = tg(panel).property("ADBE Opacity"); pop.setValueAtTime(vt, 0); pop.setValueAtTime(vt + 0.3, 100); ease(pop, 33, 100); home(panel);
         vrect = [vbx - PW / 2, vcy - PH / 2, vbx + PW / 2, vcy + PH / 2];
     }
     // ---------- trilhas GG visuals ----------
