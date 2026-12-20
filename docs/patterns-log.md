@@ -482,3 +482,6 @@ Align wooshes by their measured energy PEAK (not file start); trim jingles to ~0
   showing in the title shot. Rule: an element is either fully in frame for its entrance, or enters with the move;
   the title shot shows only the title block. art.jsx clamps visual and card cues to the move start. Also removed the
   faint BG trilha art ("não ficou muito bom"); mk_trilhas_rig.jsx keeps it behind `bgArt:true`, off by default.
+- **Trilhas GG placement (2026-12-20):** user: no reimport needed, Dynamic Link updates the comps. Sequence was
+  2560x1440, so graphics scale = seq width / comp width (133.333 % comps, 66.667 % G0). New planner
+  plan_trilhas_org.py; 17 graphics, 22 TRs, 92 SFX on A3 (vinheta track reused) + A4–A5, 6 G0 preset markers.

@@ -48,7 +48,9 @@ identical (same files, times, in-points, 0 dB) and make only the reveal unique:
      `Internal Volume Mono` for mono files like throw-woosh), props[1]. **Never match /Volume/ loosely:** it also hits
      `Internal Channel Volume Stereo`, whose props[1] is the LEFT channel (the user had to ask me to undo that). Linear values: 0 dB = 0.17783, **−10 dB = 0.05623**, **deep woosh (Smooth Zoom In) −15 dB = 0.031623**,
      **low woosh +10 dB = 0.56234**.
-   - **G0 card clips → Motion Scale 50** (`AE.ADBE Motion` props[1]).
+   - **G0 card clips → Motion Scale 50** (`AE.ADBE Motion` props[1]) in a 1920x1080 sequence. **Scale = sequence
+     width / comp width** otherwise: in a 2560x1440 sequence (iPhone 4K footage at 67 %, Trilhas GG) the 1920 comps
+     go to 133.333 % and the 3840 G0 cards to 66.667 %. Check the sequence size before placing.
 5b. **Reuse existing audio tracks before adding new ones (user rule):** put SFX on any existing track with free
    space at that time, e.g. the track above the music that only holds the vinheta sound. Add a new track only when
    every existing track is occupied at that moment. Never put SFX on the voice or music tracks.
@@ -60,6 +62,11 @@ identical (same files, times, in-points, 0 dB) and make only the reveal unique:
 7. Verify with `export_frame` (create the folder first). Check graphics, a card, a TR and the last comp.
 8. `save_project`. Report: counts, the markers to act on, fixes made, open questions, and the share of runtime under
    graphics.
+
+- **Trilhas GG template:** `scripts/plan_trilhas_org.py <dir with art_T*.json> <ids.json> <out.json>` plans the
+  whole step from the ART configs (visits, G0 cards, one camera move per comp, CRT TRs + glitches, track stacking that
+  reuses the vinheta's audio track). Import SFX/TRs with `app.project.importFiles` into bins "sfx"/"transicoes" first
+  and write their nodeIds to ids.json. `export_frame` needs a backslash Windows path (forward slashes fail).
 
 ## CRT transitions
 - A TR at every graphic IN and OUT edge, including edges next to cards. Exception: an edge covered by the vinheta.
