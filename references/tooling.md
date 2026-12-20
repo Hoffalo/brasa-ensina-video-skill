@@ -118,3 +118,19 @@ scripts. Return to the bridge as soon as it works again.
 - **ffmpeg** (on PATH): volumedetect, silencedetect, adelay/amix for assembling cut audio.
 - **Episode-specific scripts:** check the hard-coded paths at the top of make_xml.py, gaze.py, align.py and findw.py.
 - **Windows console:** set `PYTHONIOENCODING=utf-8` when printing accented or € / − text.
+
+## Transcript correction (Text panel)
+Premiere's scripting API cannot read or write transcripts or caption tracks (`read_sequence_captions` always comes back
+empty). Route used for Trilhas GG (2026-12-21):
+1. `scripts/prproj_transcripts.py <project>.prproj <outdir>`: decodes every transcript in the project (base64
+   FlatBuffers inside the gzip XML) into `seq_<n>.json`. Pick the one whose length matches the sequence. Read the
+   latest Auto-Save copy if the user has not saved. Empty words = speech the recogniser could not read.
+2. Write the corrected text per segment (a `SEGMENTS` list in a .py): what the speaker SAID, with mishears fixed from
+   the script and the BRASA rules (BRASA in caps, exact product names such as Programa de Mentorias BRASA, Brazilian
+   spelling, 1.000). Do not rewrite improvised speech into the script's wording. List every guess in `TO_CHECK`.
+3. `scripts/build_prtranscript.py seq.json corrected.py out.prtranscript out.srt`: keeps each matching word's
+   timing and spreads replaced words over the span they replace. The user imports the .prtranscript in the Text panel
+   (Transcript > ··· > Import transcript); the .srt can become a caption track with `create_caption_track`.
+Recurring mishears in this speaker's audio: BRASA → "praça"/"Brasil"/"abraço"/"base"; Slack → "leque";
+time-blocking → "Time Black"; deep work → "Deep Porco"/"dia"; OKR → "querer"/"olhar"/[inaudível]; milestones →
+"mais tons"; info session → "informação"; zelo → "gelo"; posts → "esportes"/"Sobras".
