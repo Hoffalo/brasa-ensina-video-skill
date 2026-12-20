@@ -2,6 +2,7 @@
 # .prproj (seq.json: segments with word timings) and the corrected text per segment. Words that match keep their
 # own timing; replaced or inserted words share the time of the span they replace, split by character length.
 # Usage: python3 build_prtranscript.py seq.json corrected.py out.prtranscript out.srt
+# Also writes out.json (caption blocks for mk_captions.jsx, the styled burned-in captions in AE).
 import difflib, json, re, sys, runpy, uuid
 
 seq = json.load(open(sys.argv[1], encoding="utf-8"))
@@ -66,15 +67,41 @@ def ts(x):
     return "%02d:%02d:%02d,%03d" % (h, m, int(s), round((s - int(s)) * 1000) % 1000)
 
 
+MAX = 84          # two lines of 42
+BREAK_BEFORE = {"e", "que", "com", "para", "mas", "ou", "quando", "porque", "se", "como", "onde", "então", "até", "sem"}
+NO_END = {"o", "a", "os", "as", "de", "da", "do", "das", "dos", "seu", "sua", "seus", "suas", "um", "uma", "no", "na",
+          "em", "à", "ao", "e", "que", "com", "para", "por", "pelo", "pela", "nos", "nas"}
+
+
+def text_of(ws):
+    return " ".join(w[0] for w in ws)
+
+
 blocks, cur = [], []
-for i, (t, s, d) in enumerate(cues):
-    if cur and (len(" ".join(x[0] for x in cur + [(t,)])) > 84 or s - (cur[-1][1] + cur[-1][2]) > 0.6):
-        blocks.append(cur); cur = []
-    cur.append((t, s, d))
-    if re.search(r"[.!?]$", t) and len(" ".join(x[0] for x in cur)) > 30:
+for t, st, d in cues:
+    gap = st - (cur[-1][1] + cur[-1][2]) if cur else 0
+    if cur and (len(text_of(cur + [(t,)])) > MAX or gap > 0.6):
+        # break at the last clause end inside the block when there is one past a third of it, so a caption never
+        # stops in the middle of "gerenciar seus | prazos"
+        cut = None
+        for k in range(len(cur) - 1, 0, -1):    # 1st choice: a clause end
+            if re.search(r"[,;:.!?]$", cur[k - 1][0]) and len(text_of(cur[:k])) > MAX / 3:
+                cut = k; break
+        if cut is None:                          # 2nd: before a conjunction, never after an article/preposition
+            for k in range(len(cur) - 1, 0, -1):
+                if (cur[k][0].lower() in BREAK_BEFORE and cur[k - 1][0].lower() not in NO_END
+                        and len(text_of(cur[:k])) > MAX / 3):
+                    cut = k; break
+        if cut and gap <= 0.6:
+            blocks.append(cur[:cut]); cur = cur[cut:]
+        else:
+            blocks.append(cur); cur = []
+    cur.append((t, st, d))
+    if re.search(r"[.!?]$", t) and len(text_of(cur)) > 30:
         blocks.append(cur); cur = []
 if cur:
     blocks.append(cur)
+ae = []
 with open(sys.argv[4], "w", encoding="utf-8") as f:
     for n, b in enumerate(blocks, 1):
         line = " ".join(x[0] for x in b)
@@ -82,11 +109,14 @@ with open(sys.argv[4], "w", encoding="utf-8") as f:
             words = line.split(); best = None
             for k in range(1, len(words)):
                 l1, l2 = " ".join(words[:k]), " ".join(words[k:])
-                score = abs(len(l1) - len(l2)) + (0 if len(l1) <= 42 and len(l2) <= 42 else 1000)
+                score = (abs(len(l1) - len(l2)) + (0 if len(l1) <= 42 and len(l2) <= 42 else 1000)
+                         + (25 if words[k - 1].lower() in NO_END else 0) - (12 if re.search(r"[,;:.!?]$", words[k - 1]) else 0))
                 best = min(best or (score, l1, l2), (score, l1, l2))
             line = best[1] + "\n" + best[2]
         end = b[-1][1] + b[-1][2]
         if n < len(blocks):
             end = min(end + 0.3, blocks[n][0][1])
         f.write(f"{n}\n{ts(b[0][1])} --> {ts(end)}\n{line}\n\n")
+        ae.append({"t0": round(b[0][1], 3), "t1": round(end, 3), "lines": line.split("\n")})
+json.dump(ae, open(sys.argv[4].rsplit(".", 1)[0] + ".json", "w", encoding="utf-8"), ensure_ascii=True)
 print(len(segments), "segments,", len(cues), "words,", len(blocks), "caption blocks")
