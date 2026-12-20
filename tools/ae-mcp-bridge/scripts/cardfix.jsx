@@ -1,4 +1,4 @@
-// Static boxed cards: Hagrid title ALL CAPS, yellow card style (yellow text + yellow stroke), box resized to keep the
+// Static boxed cards: Lato Black title ALL CAPS, yellow card style (yellow text + yellow stroke), box resized to keep the
 // original padding around the (wider) uppercase text; empty Lato Italic leftovers removed.
 // $.global.MCP_CARDS = ["G17", ...]
 (function () {
@@ -12,7 +12,7 @@
             if (L instanceof TextLayer) {
                 var d = L.property("ADBE Text Properties").property("ADBE Text Document").value;
                 if (/^\s*$/.test(d.text)) { L.remove(); continue; } // empty leftover layers
-                if (/^Hagrid/i.test(d.font)) title = L;
+                if (/^Lato-Black/i.test(d.font)) title = L;
             } else if (L instanceof ShapeLayer) shape = L;
         }
         if (!title || !shape) { log.push(c.name + ": skipped (no title/box)"); continue; }

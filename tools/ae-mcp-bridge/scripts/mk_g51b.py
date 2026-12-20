@@ -16,7 +16,7 @@ tb = {"comp": "G51b - Planilha (Claude)", "base": "Sem contar aluguel", "x": 240
                {"label": "Custo de instalação", "value": "R$ ______", "t": t(286.02)},
                {"label": "Moradia", "value": "R$ ______", "t": t(287.68)},
                {"label": "× Câmbio atual", "value": "Cotação do dia", "t": t(288.6), "yellow": True, "thick": True},
-               {"label": "= TOTAL", "value": "COMPARE ESTE", "t": t(291.6), "fill": True, "font": "Hagrid-Extrabold", "vfont": "Hagrid-Extrabold"}],
+               {"label": "= TOTAL", "value": "COMPARE ESTE", "t": t(291.6), "fill": True, "font": "Lato-Black", "vfont": "Lato-Black"}],
       "note": {"text": "Não só o valor isolado da mensalidade", "t": t(292.5)}}
 open("_tb.jsx", "w", encoding="ascii").write("$.global.TB=" + json.dumps(tb, ensure_ascii=True) + ";$.evalFile(new File($.fileName).parent.fsName+\"/build_table.jsx\");")
 print("ok")

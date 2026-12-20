@@ -1,7 +1,7 @@
 // Adapt a comp built outside the house system to the BRASA Ensina system WITHOUT changing its design:
 //  1. house background (copied from a house comp) far behind the content -> parallax
 //  2. Null + Camera rig (camera parented to "Null 1" at [0,0,-1400]; the camera's moves move to the Null)
-//  3. depth: unparented title-like text (Hagrid >= 70 px) pulled toward camera with compensation (same layout at rest)
+//  3. depth: unparented title-like text (Lato Black >= 70 px) pulled toward camera with compensation (same layout at rest)
 //  4. framing: every camera rest re-aimed and re-distanced so the content of that rest fills the safe area
 //  5. no source credits ("Fonte: ..."), no italics (Lato Italic -> Lato Regular, faux italic off)
 // $.global.MCP_ADAPT = { comp: "...", bgFrom: "G20", mx: 120, my: 100, maxEnlarge: 1.6, titleZ: -180, bgZ: 1500 }
@@ -108,7 +108,7 @@
     for (var h = 1; h <= comp.numLayers; h++) {
         var H = comp.layer(h); if (!(H instanceof TextLayer) || H.parent || !H.threeDLayer) continue;
         var hd = H.property("ADBE Text Properties").property("ADBE Text Document").value;
-        if (!/^Hagrid/i.test(hd.font) || hd.fontSize < 70) continue;
+        if (!/^Lato-Black/i.test(hd.font) || hd.fontSize < 70) continue;
         var tg = H.property("ADBE Transform Group"), hp = tg.property("ADBE Position"), hs = tg.property("ADBE Scale");
         var f = (restD + TZ) / restD;
         // pivot = where the rest camera looks

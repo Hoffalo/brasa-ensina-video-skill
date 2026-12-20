@@ -1,5 +1,5 @@
 // BRASA "art" builder: rebuilds a comp IN PLACE in the paises baratos G45 Abertura vocabulary (user: "real art").
-// Left column: Hagrid yellow title + Lato subtitle + translucent cards that FLIP IN (X rot -80 -> 0, drop, fade) on cue.
+// Left column: Lato Black yellow title + Lato subtitle + translucent cards that FLIP IN (X rot -80 -> 0, drop, fade) on cue.
 // Right: a living visual synced to the list: wireframe GLOBE (pins pop + globe turns to face each place) or CHECKLIST
 // panel (each row ticks on its cue). Camera: push-in then slow drift. Light glow on title/subtitle only.
 // Everything is laid out in SCREEN px at the rest pose and converted through the camera (k = world units per px).
@@ -46,7 +46,7 @@
     function widthPx(L, z) { var b = L.sourceRectAtTime(0, false); return b.width / K(z); }
     function runsFor(text, hl, num) {
         var rs = [];
-        if (num) { var m = text.match(/^(\d+\.)\s/); if (m) rs.push({ s: 0, e: m[1].length, font: "Hagrid-Extrabold", color: YEL }); }
+        if (num) { var m = text.match(/^(\d+\.)\s/); if (m) rs.push({ s: 0, e: m[1].length, font: "Lato-Black", color: YEL }); }
         for (var q = 0; q < (hl || []).length; q++) { var ix = text.indexOf(hl[q]); if (ix >= 0) rs.push({ s: ix, e: ix + hl[q].length, font: "Lato-Bold", color: YEL }); }
         return rs;
     }
@@ -71,9 +71,9 @@
     function contents(S) { return S.property("ADBE Root Vectors Group").property(1).property("ADBE Vectors Group"); }
     // ---------- layout: left column ----------
     var items = A.items || [], kind = A.kind || "card", T_PX = A.title_px || 104, S_PX = 46, ZT = -180, ZC = 0;
-    var title = mkText("Titulo", A.title, "Hagrid-Extrabold", T_PX, YEL, "L", ZT, null, 10);
+    var title = mkText("Titulo", A.title, "Lato-Black", T_PX, YEL, "L", ZT, null, 10);
     var tw = widthPx(title, ZT);
-    if (tw > 1920 - 2 * MX) { var f0 = (1920 - 2 * MX) / tw; T_PX *= f0; title.remove(); title = mkText("Titulo", A.title, "Hagrid-Extrabold", T_PX, YEL, "L", ZT, null, 10); tw = widthPx(title, ZT); }
+    if (tw > 1920 - 2 * MX) { var f0 = (1920 - 2 * MX) / tw; T_PX *= f0; title.remove(); title = mkText("Titulo", A.title, "Lato-Black", T_PX, YEL, "L", ZT, null, 10); tw = widthPx(title, ZT); }
     var sub = A.sub ? mkText("Subtitulo", A.sub, "Lato-Regular", S_PX, OFF, "L", ZC, null, 0) : null;
     // item text size: one size per class, shrink until the widest card fits the column
     var COLMAX = A.colmax || 820, PAD = 30, I_PX = kind === "label" ? 38 : 36, H_PX = 34, L_PX = 32;
@@ -81,9 +81,9 @@
         var made = [];
         for (var q = 0; q < items.length; q++) {
             var itq = items[q], o = {};
-            if (kind === "label") o.main = mkText("Card " + q + " label", itq.text, "Hagrid-Extrabold", px, OFF, "C", ZC - 20, null, 15);
+            if (kind === "label") o.main = mkText("Card " + q + " label", itq.text, "Lato-Black", px, OFF, "C", ZC - 20, null, 15);
             else if (kind === "head") {
-                o.main = mkText("Card " + q + " head", itq.text, "Hagrid-Extrabold", H_PX * px / I_PX, OFF, "L", ZC - 20, null, 15); o.lines = [];
+                o.main = mkText("Card " + q + " head", itq.text, "Lato-Black", H_PX * px / I_PX, OFF, "L", ZC - 20, null, 15); o.lines = [];
                 for (var li = 0; li < (itq.lines || []).length; li++) { var ln = itq.lines[li]; o.lines.push(mkText("Card " + q + " line " + (li + 1), ln.text, "Lato-Regular", L_PX * px / I_PX, OFF, "L", ZC - 20, runsFor(ln.text, ln.hl, false), 0)); }
             } else o.main = mkText("Card " + q + " text", itq.text, "Lato-Regular", px, OFF, "L", ZC - 20, runsFor(itq.text, itq.hl, true), 0);
             made.push(o);
@@ -185,7 +185,7 @@
         if (PH > 1080 - 2 * MY) { RH = (1080 - 2 * MY - 140) / n; PH = 110 + n * RH + 30; }
         var panel = mkShape("Painel", "rect", PW, PH, 0, { round: 24, fill: DG, fillOp: 55, stroke: YEL, sw: 4 });
         tg(panel).property("ADBE Position").setValue(W(vcx, vcy, 0));
-        var hd = mkText("Painel titulo", V.label || "CHECKLIST", "Hagrid-Extrabold", 36, YEL, "L", -10, null, 15);
+        var hd = mkText("Painel titulo", V.label || "CHECKLIST", "Lato-Black", 36, YEL, "L", -10, null, 15);
         tg(hd).property("ADBE Position").setValue(W(vcx - PW / 2 + 40, vcy - PH / 2 + 40 + 36 * CAP, -10)); hd.parent = panel;
         var hl1 = mkShape("Painel linha", "rect", PW - 80, 3, -10, { round: 0, fill: YEL, fillOp: 70 }); tg(hl1).property("ADBE Position").setValue(W(vcx, vcy - PH / 2 + 98, -10)); hl1.parent = panel;
         for (var r1 = 0; r1 < n; r1++) {

@@ -74,7 +74,7 @@
 
 | Motion | SFX |
 |---|---|
-| Big Hagrid title in | Musical 18 jingle |
+| Big Lato Black title in | Musical 18 jingle |
 | Pill / box / slot / list item / table box / brace (AE) | retro game motion jingle (rotate variations) |
 | **Main point** (numbered list item, pill, column, checklist item, the points she is listing) | **video-game jingle** (Retro "Motion Game Jingle" variations, rotate 0 / 1.23 / 2.45 / 3.66 s), NOT a click. User: clicks "get lost" on main points |
 | Small info (sub-line, caption, recap line, example, table row) and OUT animations | video-game UI click (rotate variations) |

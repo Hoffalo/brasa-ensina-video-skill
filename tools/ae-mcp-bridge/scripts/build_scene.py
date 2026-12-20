@@ -44,7 +44,7 @@ run("_rmcontent.jsx", "RC", {"comp": C, "keep": []})
 ops(C, [{"op": "nullkeys", "keys": [[0, P]]}])
 lay = cfg["layout"]
 # ---------- create layers (centred at world origin of their plane; moved after measuring) ----------
-mk = [{"op": "addtext", "name": "Titulo", "text": cfg["title"]["text"], "font": "Hagrid-Extrabold", "size": 100, "color": Y, "just": "C", "c": world(960, 540, ZT, P)}]
+mk = [{"op": "addtext", "name": "Titulo", "text": cfg["title"]["text"], "font": "Lato-Black", "size": 100, "color": Y, "just": "C", "c": world(960, 540, ZT, P)}]
 names = []
 if lay == "stack":
     for i, it in enumerate(cfg["items"]):
@@ -54,7 +54,7 @@ if lay == "stack":
 else:
     for ci, cd in enumerate(cfg["cards"]):
         h = "Card%d head" % ci; names.append(h)
-        mk.append({"op": "addtext", "name": h, "text": cd["header"], "font": "Hagrid-Extrabold", "size": 100, "color": Y, "just": "L", "c": world(960, 540, ZC, P)})
+        mk.append({"op": "addtext", "name": h, "text": cd["header"], "font": "Lato-Black", "size": 100, "color": Y, "just": "L", "c": world(960, 540, ZC, P)})
         for li, ln in enumerate(cd["lines"]):
             n = "Card%d line %d" % (ci, li + 1); names.append(n)
             mk += [{"op": "addtext", "name": n, "text": ln["text"], "font": "Lato-Regular", "size": 100, "just": "L", "c": world(960, 540, ZC, P)},

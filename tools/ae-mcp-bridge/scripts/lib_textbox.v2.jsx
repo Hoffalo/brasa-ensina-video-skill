@@ -346,7 +346,7 @@
         function rebuild(L, opts) {
             var oldId = L.id;
             var doc = L.property("ADBE Text Properties").property("ADBE Text Document").value;
-            if (opts.reflow === undefined) opts.reflow = !/^Hagrid/i.test(doc.font) && !isNumberList(doc.text);
+            if (opts.reflow === undefined) opts.reflow = !/^Lato-Black/i.test(doc.font) && !isNumberList(doc.text);
             var res = rebuildText(comp, L, opts);
             idMap[oldId] = res.layer.id;
             res.oldId = oldId;

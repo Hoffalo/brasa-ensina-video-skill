@@ -39,7 +39,7 @@ Depois copie `tools/ae-mcp-bridge/mcp-bridge-auto.jsx` para
 | Premiere Pro com o **servidor MCP do Premiere** e o painel MCP Bridge dele conectado ao Claude Code | o Claude edita a timeline |
 | After Effects com **Window → mcp-bridge-auto.jsx** aberto e "Auto-run commands" marcado; em Preferences → Scripting & Expressions, "Allow Scripts to Write Files and Access Network" ativado | o Claude roda scripts no AE |
 | Python 3.12 com `faster-whisper` (GPU opcional, funciona na CPU) e `Pillow`; `ffmpeg` no PATH | transcrição, pontos de corte, folhas de contato |
-| Fontes **Hagrid** (Extrabold) e **Lato** (Regular/Bold) | tipografia da casa |
+| Fonte **Lato** (Black nos títulos, Regular/Bold no resto) | tipografia da casa |
 | Biblioteca de SFX em `Documents\Assets Gerais\Sound Effects\` e transições CRT em `Documents\Assets Gerais\THE MASTER BUNDLE\THE MASTER BUNDLE\CRT TRANSITION\NN TR.mp4` (01–15) | etapa 3 |
 | Seus presets de efeito do Premiere "Smooth In Text", "Smooth Out Text" e "Smooth Zoom In" | você aplica nos marcadores do Claude |
 

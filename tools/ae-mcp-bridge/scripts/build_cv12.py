@@ -55,7 +55,7 @@ cp(ops)
 # tabs (pill on the top-left of each box) + title
 TABS = [("Tab 1", "1. PERFIL LOGO NO TOPO", "perfil", 2.8, 6.8), ("Tab 2", "2. A FÓRMULA EM CADA ITEM", "bullet", 7.6, 10.75),
         ("Tab 3", "3. ATÉ A BOLSA VEM QUANTIFICADA", "bolsa", 23.9, 29.1), ("Tab 4", "+ HABILIDADES COM NÍVEL", "habil", 29.9, None)]
-cp([{"op": "text", "name": n + " txt", "parent": "CV pagina", "text": s, "font": "Hagrid-Extrabold", "size": 30, "color": Y, "just": "L"} for n, s, *_ in TABS])
+cp([{"op": "text", "name": n + " txt", "parent": "CV pagina", "text": s, "font": "Lato-Black", "size": 30, "color": Y, "just": "L"} for n, s, *_ in TABS])
 m = cp([{"op": "measure", "names": [n + " txt" for n, *_ in TABS]}])["r"]
 ops = []
 for n, s, sec, t, out in TABS:
@@ -85,10 +85,10 @@ ROWS = [("VERBO", "Codifico e analiso", 11.0, []),
         ("FERRAMENTA", "usando NVivo", 13.72, ["NVivo"]),
         ("RESULTADO", "os 3 padrões identificados orientaram a reformulação de um indicador de avaliação adotado pela prefeitura de Guarulhos", 15.0, ["3 padrões"])]
 TW = 980
-ops = [{"op": "text", "name": "Card titulo", "parent": "Card rig", "text": "A FÓRMULA", "font": "Hagrid-Extrabold", "size": 72, "color": Y, "just": "C"}]
+ops = [{"op": "text", "name": "Card titulo", "parent": "Card rig", "text": "A FÓRMULA", "font": "Lato-Black", "size": 72, "color": Y, "just": "C"}]
 for i, (lab, txt, t, hl) in enumerate(ROWS):
     runs = [{"s": txt.index(h), "e": txt.index(h) + len(h), "font": "Lato-Bold", "color": Y} for h in hl]
-    ops += [{"op": "text", "name": "Pill %d txt" % (i + 1), "parent": "Card rig", "text": lab, "font": "Hagrid-Extrabold", "size": 30, "color": Y, "just": "C"},
+    ops += [{"op": "text", "name": "Pill %d txt" % (i + 1), "parent": "Card rig", "text": lab, "font": "Lato-Black", "size": 30, "color": Y, "just": "C"},
             {"op": "text", "name": "Item %d" % (i + 1), "parent": "Card rig", "text": txt, "font": "Lato-Regular", "size": 40, "color": W, "just": "J", "box": [TW, 400], "runs": runs}]
 cp(ops)
 names = ["Card titulo"] + ["Pill %d txt" % (i + 1) for i in range(4)] + ["Item %d" % (i + 1) for i in range(4)]

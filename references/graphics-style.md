@@ -5,7 +5,7 @@ Every BRASA Ensina graphic is built like the final Onde aplicar comps (`art.jsx`
 paises baratos G45 Abertura). Reference renders (in this folder): `standard_layout.png` (layout; its checklist panels show the old clipping, since fixed) and
 `standard_camera.png` (rows = comps; columns = title shot, mid-move, built frame). **This section overrides every older note in this file**
 (sections marked LEGACY below are history only). Text rules (capitalisation, italics only on foreign terms,
-no Hagrid in sentences), margins and SFX rules still apply.
+no Lato Black in sentences), margins and SFX rules still apply.
 
 ## 1. Layout (all numbers in screen px at the final camera rest, 1920x1080)
 - **Two zones.** LEFT column starts at x = 150: title, subtitle, then the stack of cards, all on ONE left edge.
@@ -22,12 +22,12 @@ no Hagrid in sentences), margins and SFX rules still apply.
 ## 2. Type
 | Element | Font | Size | Colour | Other |
 |---|---|---|---|---|
-| Title | Hagrid Extrabold | ~104 px (shrink if > 1620 px wide) | yellow #FFCC03 | tracking 10, the ONLY layer with glow |
+| Title | Lato Black | ~104 px (shrink if > 1620 px wide) | yellow #FFCC03 | tracking 10, the ONLY layer with glow |
 | Subtitle | Lato Regular | 46 px | off-white [0.95] | no glow (glow made 3D Lato vanish) |
-| Card sentence | Lato Regular | 36 px | off-white | "N." in yellow Hagrid; key words yellow Lato Bold |
-| Card header | Hagrid Extrabold | 34 px | off-white | tracking 15, + Lato 32 px lines under it |
-| Short label card | Hagrid Extrabold | 38 px | off-white | tracking 15, CENTRED in its card |
-| Panel header | Hagrid Extrabold | 36 px | yellow | "CHECKLIST", never a repeat of the title |
+| Card sentence | Lato Regular | 36 px | off-white | "N." in yellow Lato Black; key words yellow Lato Bold |
+| Card header | Lato Black | 34 px | off-white | tracking 15, + Lato 32 px lines under it |
+| Short label card | Lato Black | 38 px | off-white | tracking 15, CENTRED in its card |
+| Panel header | Lato Black | 36 px | yellow | "CHECKLIST", never a repeat of the title |
 Baselines: everything is aligned by the text layer ORIGIN (baseline), never by glyph boxes (accents shift them).
 
 ## 3. Cards
@@ -43,7 +43,7 @@ Baselines: everything is aligned by the text layer ORIGIN (baseline), never by g
   + 6 meridians (yellow 2.5 px, 55 %, equator 80 %) fade in; pins (26 px yellow, dark-green 5 px stroke,
   auto-oriented to camera) pop 0 → 110 → 100 on their cue; the globe turns to face each place on its cue (signs
   spin −1 / tilt +1 for this rig); optional ripple (all pins 100 → 140 → 100, staggered 0.05 s).
-- **Checklist panel** for processes/documents: translucent panel like the cards, Hagrid "CHECKLIST" + 3 px rule,
+- **Checklist panel** for processes/documents: translucent panel like the cards, Lato Black "CHECKLIST" + 3 px rule,
   one row per item: on the item's cue the box fills yellow and pops (118 %), the check mark draws on, the bar turns
   yellow. The panel flips in like a card and ENDS FLAT (a shape layer left rotated on Y gets clipped by AE).
 - Every list event has a matching visual event at the same time. New visuals: shape-built, yellow line art on dark
@@ -141,7 +141,7 @@ Baselines: everything is aligned by the text layer ORIGIN (baseline), never by g
   - Icons on dark green: Laranja #FB8C0A, Amarelo, Amarelo Claro #F5D566, Verde Vívido #4BBF4B, Cinza Claro.
   - Yellow titles and yellow Lato highlights are allowed (user override of the MIV).
 - **Fonts:**
-  - Hagrid Extrabold → titles / display ONLY, always UPPERCASE, never in sentences. "DICA BRASA" stays Hagrid.
+  - Lato Black → titles / display ONLY, always UPPERCASE, never in sentences. "DICA BRASA" stays Lato Black.
   - Lato → everything else (Regular body, Bold H1). Italic ONLY for non-Portuguese terms inside Lato text
     (Lato Italic / Bold Italic run on that word); never on Portuguese words.
   - Acronyms keep their case (B2, EUA, $25).
@@ -156,27 +156,27 @@ Baselines: everything is aligned by the text layer ORIGIN (baseline), never by g
 ## Element vocabulary
 - **Yellow outline box:** 4 px stroke, 22 px corner radius, around the CONTENT (not the title). Drawn on with trim
   paths over 0.55 s, same Glow as the text. Padding 56 px horizontal / 44 px vertical (30–40 px for rows of 3 cards).
-- **Pill chip:** dark-green fill + 3–4 px yellow stroke + UPPERCASE Hagrid label. A filled-yellow pill with
+- **Pill chip:** dark-green fill + 3–4 px yellow stroke + UPPERCASE Lato Black label. A filled-yellow pill with
   dark-green text marks the key item. Stacked pill lists build bottom-up into "slots".
 - **Big yellow value callout** (€0, R$ 0, US$ 600–900/mês) next to its pill, with a small Lato caption under it.
 - **Two-column comparison** (FRANÇA | POLÔNIA) divided by a thin yellow rule.
 - **Bracket "sum"** leading to a result ("= CUSTO REAL").
 - **Wireframe globe** with country pins.
-- **Statement frame:** big two-line Hagrid (second line yellow) plus a Lato sentence under it.
+- **Statement frame:** big two-line Lato Black (second line yellow) plus a Lato sentence under it.
 - **Table / spreadsheet:** yellow box, divider, row lines wiping in, cells staggered, filled-yellow TOTAL row
   (`build_table.jsx`). Cell text centred vertically in its row.
-- **Kicker:** small yellow Lato label above a big Hagrid title.
+- **Kicker:** small yellow Lato label above a big Lato Black title.
 - **Numbered lists:** yellow "1. " merged into each item line.
 - **"Bad example" quote:** upright Lato in quotes (italic only on foreign words), struck through with a white
   solid wipe.
-- **G0 card:** a YELLOW rounded box + YELLOW Hagrid UPPERCASE term (never green) on a transparent BG. Duplicate G0 with
+- **G0 card:** a YELLOW rounded box + YELLOW Lato Black UPPERCASE term (never green) on a transparent BG. Duplicate G0 with
   `make_card.jsx`; the box widens to the text. The user animates it with Smooth In/Out Text. Never re-layout existing
   single-title boxed cards.
 - **"Dica BRASA":** always centred, with the medal centred above it.
 - **Real-document walkthrough (user rule, CV Forte):** when the host walks through an actual document (a CV, a
   letter, a form), show THE DOCUMENT ITSELF, never a plain text list of its points. Use the real page (PDF → PNG) as a
   3D layer on the house BG. The camera rests on each section as it is named. A dark-green spotlight dims the rest of
-  the page. The section gets a yellow box with a tab pill (numbered Hagrid label) on its top-left edge, and
+  the page. The section gets a yellow box with a tab pill (numbered Lato Black label) on its top-left edge, and
   key phrases get yellow highlighter wipes. Pull a dense example out into its own card in front, for
   example a formula breakdown with labelled pill rows. Show "bad examples" as struck-through quote pills.
 
@@ -210,7 +210,7 @@ Baselines: everything is aligned by the text layer ORIGIN (baseline), never by g
 - **Body text** is left-aligned and justified (FULL_JUSTIFY_LASTLINE_LEFT; first half of a split sentence uses
   LASTLINE_FULL). Convert soft returns to paragraph breaks first.
 - **Spacing:**
-  - Title → box gap: 80 px (big Hagrid), 60 px (kicker), 40 px when the framing is tight.
+  - Title → box gap: 80 px (big Lato Black), 60 px (kicker), 40 px when the framing is tight.
   - Body ~120 px under its title.
   - Leave breathing room; never crowd a title onto a box.
 - **Repeated cards** are identical in size and height, on a symmetrical grid with equal 30–40 px gaps.
@@ -307,11 +307,11 @@ Studied 2026-10-13 (deep dump: `scripts/_deep.jsx`, X `{comp}`). 1920x1080, 60 f
 **Composition: two zones.** A left column (title + subtitle + card stack) left-aligned at x ≈ 155, inside the
 margin; a big visual (globe) centred in the right half (x 1420). Balanced, nothing touches the margins, lots of air.
 
-**Type mix (Hagrid + Lato), a clear four-step hierarchy:**
-1. Title: Hagrid Extrabold 104 (scale 93 %), YELLOW, tracking 10, on z −180 (closer than the rest → parallax).
+**Type mix (Lato Black + Lato), a clear four-step hierarchy:**
+1. Title: Lato Black 104 (scale 93 %), YELLOW, tracking 10, on z −180 (closer than the rest → parallax).
 2. Subtitle: Lato Regular 52, off-white [0.95], directly under the title, same left edge.
 3. Kicker: Lato Regular 36, YELLOW ("No vídeo:"), introducing a list.
-4. Card labels: Hagrid Extrabold 38–40, off-white, **tracking 15**, centred in the card.
+4. Card labels: Lato Black 38–40, off-white, **tracking 15**, centred in the card.
 Glow only on title, subtitle and kicker (a soft wash: Original Colors, radius 500, intensity 30); none on cards or
 globe.
 

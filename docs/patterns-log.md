@@ -83,10 +83,10 @@ SFX vocabulary (what fires on which motion):
 - On dark green backgrounds: text only Cinza Claro #F4F4F4; icons only Laranja, Amarelo, Amarelo Claro, Verde Vívido,
   Cinza Claro. "Don't use visual-element colours as text" — OVERRIDDEN by the user for these videos: yellow (#FFCC02)
   Lato highlights and yellow titles are allowed and expected.
-- Fonts: Lato (Light/Regular/Bold/Black) primary; Hagrid (Extrabold/Regular) ONLY for titles, never in running text,
+- Fonts: Lato only (Light/Regular/Bold/Black). Lato Black ONLY for titles, never in running text,
   never in long sentences, never tiny or low-contrast. (The MIV's "titles containing BRASA use Lato" exception was
-  abolished — "DICA BRASA" stays Hagrid uppercase.)
-- Hierarchy: Display/Hero = Hagrid Extrabold UPPERCASE; H1 Lato Bold; H2 Lato Regular; body Lato Regular,
+  abolished — "DICA BRASA" stays Lato Black uppercase.)
+- Hierarchy: Display/Hero = Lato Black UPPERCASE; H1 Lato Bold; H2 Lato Regular; body Lato Regular,
   line-height 1.4–1.5×.
 - Logo: never add effects (glow, shadows), distort, recolour or change perspective; keep 1/2-icon clear space.
 - Iconography: geometric shapes derived from the logo/flag (rounded rectangles, diamonds, circles, starbursts,
@@ -111,36 +111,36 @@ SFX vocabulary (what fires on which motion):
 - Background: solid named "Deep Royal Blue Solid 1" but rendered GREEN: Ramp + Grid + Turbulent Displace effects
   → dark-to-light green gradient with a faint, slightly wobbly white grid. Rotated 90°, scale 75% (2D) or 300–400% (3D).
 - Colours: brand yellow `[1, 0.8, 0.01]` (#FFCC03), off-white `[0.95,0.95,0.95]`, white.
-- Fonts: **Hagrid Extrabold** for titles/headings/numbers (ALL CAPS, often mixed white + yellow words);
+- Fonts: **Lato Black** for titles/headings/numbers (ALL CAPS, often mixed white + yellow words);
   **Lato Regular** for body; (previously Lato Italic for list items — *user wants no italics on Portuguese text*).
 - Title sizes: 104–137 px (often scaled 62–78%); body 47 px in 3D comps (scaled up 70–156%) or 131–137 px in 2D list cards.
 - Yellow highlights inside body sentences (single words coloured yellow: "tem", "já fez").
 - Icons: yellow flat icons (binoculars, speech bubble, $, globe, medal SVG with Tint) with Glow.
 - Existing boxed-title cards (Downloads\Motions G30–G36 style): yellow 16 px rounded rectangle (roundness 60) around a
-  single centred Hagrid title — *user wants these left untouched (stay centred)*.
+  single centred Lato Black title — *user wants these left untouched (stay centred)*.
 - Glow (ADBE Glo2) on most 3D text and icons; "Transform" (ADBE Geometry2) effect on many body texts.
 - Strikethrough = thin "White Solid" scaled on X across a text (e.g. "Passaporte europeu").
 
 ## Layout patterns
-- 2D list card: Hagrid title at top-left (~x 145–200), numbered list "1. 2. 3." in yellow (separate text layer)
+- 2D list card: Lato Black title at top-left (~x 145–200), numbered list "1. 2. 3." in yellow (separate text layer)
   left of items, items in large Lato (137 px).
 - 3D "camera" comps: Null-parented camera dollies between groups of text placed in 3D (z ≈ -340…-2016);
   title on z≈0/-340, body on z≈-1328.
-- "Cenários" map: 4 cards (yellow Hagrid number + Lato text) in a 2x2 layout; camera tours card to card.
+- "Cenários" map: 4 cards (yellow Lato Black number + Lato text) in a 2x2 layout; camera tours card to card.
 - "A + B" layout: two text columns with a yellow "+" between.
 - Long sentences are split across two text layers (second starts with blank lines) so halves animate separately.
 
-- (Projeto de Pesquisa video) many graphics are CENTRED compositions: centred Hagrid title (white + yellow word)
+- (Projeto de Pesquisa video) many graphics are CENTRED compositions: centred Lato Black title (white + yellow word)
   over centred Lato body with Glow ("Teste Rápido", "Objetivo Geral", "Dica BRASA" with medal icon on top).
-- "Pergunta 1 / 2 / 3" three-column layout (Hagrid "PERGUNTA\nN" yellow + Lato question under each), camera pans
+- "Pergunta 1 / 2 / 3" three-column layout (Lato Black "PERGUNTA\nN" yellow + Lato question under each), camera pans
   between full-screen versions of each (G29) then shows all three side by side (G30).
-- Funnel ("Funil de temas"): stacked yellow-outlined trapezoids with centred white Hagrid labels; camera tilts down.
+- Funnel ("Funil de temas"): stacked yellow-outlined trapezoids with centred white Lato Black labels; camera tilts down.
 - Timeline table: yellow-outlined 2x2 cells ("Ano 1 | Coleta de dados").
-- Yellow arrows (← / ↓) pointing at key statements; arrow + Hagrid caption ("CENÁRIO, POLÍTICA PÚBLICA…").
+- Yellow arrows (← / ↓) pointing at key statements; arrow + Lato Black caption ("CENÁRIO, POLÍTICA PÚBLICA…").
 - "Bad example" quotes: italic Lato in quotes, struck through with white solids ("Esse tema é de extrema relevância…").
-- Small yellow Lato kicker above a big Hagrid title ("O cronograma:" / "2 TIPOS DE ERRO", "Metodologia bem escrita
+- Small yellow Lato kicker above a big Lato Black title ("O cronograma:" / "2 TIPOS DE ERRO", "Metodologia bem escrita
   responde" / "PERGUNTAS CONCRETAS", "O antídoto:").
-- Numbered lists with yellow Lato numbers + yellow heading + white description (G1 Copy 10), or Hagrid "1." inline.
+- Numbered lists with yellow Lato numbers + yellow heading + white description (G1 Copy 10), or Lato Black "1." inline.
 - Empty "<empty text layer>" leftovers exist in some comps (ignore).
 
 ## Animation patterns
@@ -166,8 +166,8 @@ SFX vocabulary (what fires on which motion):
 - *Struck-through "bad example" quotes keep their italic quote style* (exception to the no-italics rule).
 
 ## Hard rules dictated by the user for the skill
-- *Hagrid is ONLY for titles and is ALWAYS fully UPPERCASE.* To highlight words outside titles, use Lato in yellow
-  (#FFCC03) — never Hagrid inside body text/captions.
+- *Lato Black is ONLY for titles and is ALWAYS fully UPPERCASE.* To highlight words outside titles, use Lato in yellow
+  (#FFCC03) — never Lato Black inside body text/captions.
 - *Every comp uses the 3D camera setup* (Null-parented camera, 3D layers) with different z-depths for background,
   titles, text and other elements to create parallax. No flat 2D comps going forward.
 
@@ -198,7 +198,7 @@ SFX vocabulary (what fires on which motion):
   (G6 opening, crossfade second lines, numbers still animating).
 - *Continuity between adjacent comps*: when a comp opens on the content another comp ends on (G11 → G6 Fulbright
   card), the opening must match that comp's final frame exactly (same layout, box, positions).
-- Reference layout approved by the user (G11 "bolsas"): Hagrid title + small subtitle pushed to the LEFT with a shared
+- Reference layout approved by the user (G11 "bolsas"): Lato Black title + small subtitle pushed to the LEFT with a shared
   left edge, the content box CENTRED on the frame below them, everything fully on camera.
 
 - *ALIGNMENT RULE (final)*: left-aligned elements must be positioned toward the left. A section of title (+ subtitle)
@@ -207,7 +207,7 @@ SFX vocabulary (what fires on which motion):
 
 ## Layout numbers that worked (approved/settled during edits)
 - Box padding 56 px horizontal / 44 px vertical (screen px at 1080p); 30–40 px for rows of 3 cards.
-- Title → box gap: 80 px for big Hagrid titles, 60 px for small kickers/headings, 40 px when the camera framing is tight.
+- Title → box gap: 80 px for big Lato Black titles, 60 px for small kickers/headings, 40 px when the camera framing is tight.
   Never push a title closer than 40 px to the frame top.
 - Rows of cards: equal-size boxes, 30–40 px gaps, row centred on the frame.
 - Justified narrow columns (≤ ~300 px) produce wide word gaps — acceptable per user, but keep columns as wide as the
@@ -227,7 +227,7 @@ SFX vocabulary (what fires on which motion):
   "Comprovar Mérito").
 
 ## Patterns seen in "bolsas mestrado eua"
-- Scholarship cards: Hagrid yellow name ("KNIGHT-HENNESSY SCHOLAR", "ROTARY PEACE FELLOWSHIPS"), small Lato subtitle
+- Scholarship cards: Lato Black yellow name ("KNIGHT-HENNESSY SCHOLAR", "ROTARY PEACE FELLOWSHIPS"), small Lato subtitle
   (university / degree), then facts appearing one by one (coverage $, audience, what it pays).
 - Premiere clip names can drift from AE comp names (user renamed items "G6u", and "G7u" actually links comp G4):
   identify the real comp by decoding the dynamic-link Media ImporterPrefs (base64 UTF-16 comp GUID = comp
@@ -239,30 +239,30 @@ Comps made by another Claude without this training (G44–G48 "(Claude)") deviat
 - Background: a flat "BG Grid" solid (Ramp + Grid) as a 2D layer — missing the house BG (Ramp + Grid + Turbulent
   Displace, rotated 90°, 3D, scaled 300–400 %) and its slight wobble.
 - Camera: camera NOT parented to a Null; camera keyed directly; zoom default; all layers on z=0 → no parallax.
-- Layout: everything crammed into the top-left 60 % of the frame, huge empty bottom; tiny type (34–58 px Hagrid in
+- Layout: everything crammed into the top-left 60 % of the frame, huge empty bottom; tiny type (34–58 px Lato Black in
   pills, 40 px italic captions, ~20 px source credits) — unreadable on a phone.
-- Design vocabulary not ours: filled dark-green "pill" chips with Hagrid labels, filled yellow highlight pills, a
+- Design vocabulary not ours: filled dark-green "pill" chips with Lato Black labels, filled yellow highlight pills, a
   wireframe globe with pins, a right-bracket "sum" symbol. House style = yellow OUTLINE boxes (4 px, 22 px radius),
-  Lato content, Hagrid only for UPPERCASE titles.
-- Lato Italic used for captions/subtitles (no italics rule), mixed-case Hagrid ("Pádua", "Universitaly", "Como o processo
+  Lato content, Lato Black only for UPPERCASE titles.
+- Lato Italic used for captions/subtitles (no italics rule), mixed-case Lato Black ("Pádua", "Universitaly", "Como o processo
   funciona:"), source credits ("Fonte: …") burned into the graphics.
 - Every comp starts with 1–2 s of empty frame before anything appears.
-Hand-made comps in the same project also had: mixed-case Hagrid titles, Lato Italic list items, text running off-frame
+Hand-made comps in the same project also had: mixed-case Lato Black titles, Lato Italic list items, text running off-frame
 (G39 "Valores variando entre…", G37 Brown timeline pushed off the left edge), green-coloured boxed cards (G31–G38)
 instead of the yellow card style, flat 2D comps without the camera rig (G20/G24/G25/G26/G41 partially).
 
-- *User likes the Claude-comp "pill" look* (filled dark-green rounded chip, 3–4 px yellow stroke, UPPERCASE Hagrid
+- *User likes the Claude-comp "pill" look* (filled dark-green rounded chip, 3–4 px yellow stroke, UPPERCASE Lato Black
   label; filled-yellow pill with dark-green text for the key highlight) — allowed as a house element, but built in our
   system: 3D + camera rig, readable sizes, margins, our eases. No source credits on screen.
   The user also likes the Claude comps' other elements (wireframe globe with country pins, card stacks, pill lists,
   bracket "sum") — KEEP those styles; only adapt them to the house BG + Null/camera rig + depth, readable scale and
   margins. Adapt, don't rebuild, when the user likes a comp's look.
 - *STYLE EVOLUTION (user, 2026-10-12)*: the G44–G48 look is an evolution of the house style and belongs in the skill:
-  pill chips (dark-green fill + yellow stroke + UPPERCASE Hagrid label), filled-yellow highlight pill for the key
+  pill chips (dark-green fill + yellow stroke + UPPERCASE Lato Black label), filled-yellow highlight pill for the key
   item, stacked pill lists that build bottom-up into "slots", big yellow value callouts (€0, R$ 0, US$ 600–900/mês)
   next to their pill with a small Lato caption under, two-column comparisons divided by a thin yellow rule
   (FRANÇA | POLÔNIA), a bracket "sum" leading to a result ("= CUSTO REAL"), a wireframe globe with country pins,
-  a closing "statement" frame (big two-line Hagrid, second line yellow + Lato sentence). All of it inside the house
+  a closing "statement" frame (big two-line Lato Black, second line yellow + Lato sentence). All of it inside the house
   BG + Null/camera rig + depth, readable sizes and margins.
 
 ## Tooling notes
@@ -290,7 +290,7 @@ instead of the yellow card style, flat 2D comps without the camera rig (G20/G24/
 ### paises baratos — hand-made comps pass (2026-10-12, DONE)
 All 10 hand-made comps fixed, verified across their timelines, saved: G20, G23, G24, G25, G26, G37, G39, G40, G41, G43.
 Rules / patterns confirmed or learned:
-- Hagrid->Lato: acronyms/codes keep typed case (B2, EUA, DSU, $25); words that are proper names (e.g. "Common Data Set") use the keep-case variant.
+- Lato Black->Lato: acronyms/codes keep typed case (B2, EUA, DSU, $25); words that are proper names (e.g. "Common Data Set") use the keep-case variant.
 - Highlight phrases built as separate layers (e.g. "taxa" + "de €140 a €160") are placed inline: one space after the sentence, BASELINES matched (layer origin), same scale as the sentence.
 - When a camera move leaves the previous section's elements visible at the new rest, fade them out over the move (0.4–0.6 s) — also used for titles that would peek in at the frame edge.
 - Lists whose numbers were a separate layer on another depth plane: merge the numbers into each item line (yellow "1. ") — consistent with G24/G43.
@@ -349,7 +349,7 @@ Align wooshes by their measured energy PEAK (not file start); trim jingles to ~0
 
 ## !!! FUNDAMENTAL RULES — user review of paises baratos v1 graphics (2026-10-13). NEVER make the user repeat these !!!
 1. **A-roll / graphics balance.** The host must stay on screen most of the time. Graphics only for information that really needs one. Long multi-section comps are SPLIT into separate graphics with host screen time between them (G46 should be "pricing" | host | "mensalidade zero…" statement; G51 "custos escondidos" | host | "planilha").
-2. **Minor details don't get graphic time.** Small facts (e.g. "taxa administrativa €150–350") are dropped if they cost host screen time. If the TERM is important → a G0-style static card (yellow box around a Hagrid UPPERCASE term, transparent BG) over the host, animated in Premiere with the **smooth in / smooth out PRESETS**. If only a line needs emphasis → the **smooth zoom in PRESET** on the host clip, no text at all.
+2. **Minor details don't get graphic time.** Small facts (e.g. "taxa administrativa €150–350") are dropped if they cost host screen time. If the TERM is important → a G0-style static card (yellow box around a Lato Black UPPERCASE term, transparent BG) over the host, animated in Premiere with the **smooth in / smooth out PRESETS**. If only a line needs emphasis → the **smooth zoom in PRESET** on the host clip, no text at all.
 3. **Use the Premiere presets, never hand-made keyframes** for smooth in/out/zoom (the preset guarantees the house curve).
 4. **NO HARD CUTS INSIDE GRAPHICS.** Every element that appears, changes or leaves is ANIMATED. Never swap Source Text with hold keys (e.g. "SIMBÓLICA" → "€178", "US$ 600" → "US$ 600–900", "pro visto…" → "Sperrkonto…" were red flags). A changed value = animate the old one out and the new one in (or a separate layer that animates in).
 5. **SFX ON EVERY ANIMATION / MOVEMENT — no exceptions**, captions and subtitles included (e.g. "provavelmente a sua porta de entrada" had none).
@@ -401,7 +401,7 @@ Align wooshes by their measured energy PEAK (not file start); trim jingles to ~0
 - **SFX family by graphic type (user, 2026-10-13):** full AE motion graphics get videogame-like SFX (retro game motion jingle with rotated variations, video-game UI clicks, Collect Item/Chime/Fail). The anime sword hit is reserved for static text animated in Premiere (G0 cards). plan_v2.py: HIT→RETRO, ROW→CLICK, card in→sword.
 - **Wooshes = camera movement only (user, 2026-10-13).** Graphics/text movement gets videogame sounds and jingles (retro game motion jingle, UI clicks, Musical 18 for titles, value jingles). Each camera move or Smooth Zoom In gets ONE long woosh sized to the move. Never chain 3 short whips to fill a 1.67 s zoom. Zoom → synth woosh / throw-woosh (front-loaded). Null move ≥1.2 s → low woosh; 0.5–1.2 s → car pass woosh. A move's woosh suppresses other wooshes inside its loud body. Note: the whip-zoom file peaks at 1.75 s, so the old 0.8 s cut removed the whip itself.
 - **Graphic length (user, 2026-10-13): graphics are usually 10-30 s each (slight variation OK).** Split only past ~30 s; no 1-3 s AE pops (use G0/zoom).
-- **bolsas eua graphics pass (2026-10-13):** common faults in user-built comps: italic kickers/cells, Hagrid inside sentences (→ yellow Lato Bold inline layers, re-flowed with a ~22 px gap), mixed-case Hagrid values, sections never faded before a camera dolly (→ fly-through), margins after camera moves, dark logos invisible on green (→ equal light tiles with names, 4+3 centred grid), logos popping late vs the spoken name (retime to the word).
+- **bolsas eua graphics pass (2026-10-13):** common faults in user-built comps: italic kickers/cells, Lato Black inside sentences (→ yellow Lato Bold inline layers, re-flowed with a ~22 px gap), mixed-case Lato Black values, sections never faded before a camera dolly (→ fly-through), margins after camera moves, dark logos invisible on green (→ equal light tiles with names, 4+3 centred grid), logos popping late vs the spoken name (retime to the word).
 - **G0 cards (user, 2026-10-13):** always yellow (box + text), usually on screen < 10 s, and each one gets a positive jingle in Premiere (plus the sword hit).
 - **Alignment miss (user, 2026-10-13):** I fixed fonts/margins/moves but left centred multi-line body paragraphs; the user caught it. Every comp gets the alignment pass (justified box text, left-positioned, one shared left edge per group). Also: a hidden duplicate AfterFX process held the bridge, so my edits were invisible in the user's window. Check that the bridge answers from the window the user sees before editing.
 - **Meta-rule (user, 2026-10-13): every piece of feedback is written into the skill + this log in the same turn; reply names the files updated.**
@@ -412,7 +412,7 @@ Align wooshes by their measured energy PEAK (not file start); trim jingles to ~0
 - **Entrance rise (user, 2026-10-13):** AE smooth-in animations started far too low (100–350 px on screen). Rule: rise ≤ ~50 px on screen, final position unchanged. rise.jsx applied to all bolsas comps (40 layers).
 - **Entrance speed (user, 2026-10-13):** speed up slow entrances by bringing the second key closer to the first, "only when it makes sense": > 0.5 s -> 0.4 s; skip quick, camera-paced or chained ones. speedin.jsx: 14 entrances sped up (G37, G38m).
 - **Deep woosh timing (user, 2026-10-13):** the zoom woosh starts EXACTLY at the start of the V1 clip with Smooth Zoom In (no -0.45 s peak offset). Not changed in bolsas (user fixes it by hand); planners and skill updated. ZOOMS must be the zoomed clip start times.
-- **entrevista graphics pass (2026-10-13):** same recipe as bolsas (kicker -> Hagrid title + centred yellow box, rise/speed passes, step cards with identical boxes). Self-caught: G1 paired an example with the wrong point ("Oxford & Cambridge" under "presencial no Brasil"; the speech says Campus France). Always check graphic CONTENT against the transcript, not only timing. Transcription crashed silently on GPU; CPU fallback worked.
+- **entrevista graphics pass (2026-10-13):** same recipe as bolsas (kicker -> Lato Black title + centred yellow box, rise/speed passes, step cards with identical boxes). Self-caught: G1 paired an example with the wrong point ("Oxford & Cambridge" under "presencial no Brasil"; the speech says Campus France). Always check graphic CONTENT against the transcript, not only timing. Transcription crashed silently on GPU; CPU fallback worked.
 - **Relink after folder rename (2026-10-13, entrevista):** replaced 12 offline comp clips with the re-imported items at identical times and source ranges.
 - **entrevista step 3 (2026-10-13):** plan_entrevista.py (from plan_bolsas). 24 TRs on V3 (Screen), 78 SFX on A4-A6, 5 Smooth Zoom In markers with deep woosh at the exact clip starts, graphics ~34% of runtime. Lesson: the camera-move filter must not swallow elements that APPEAR mid-move (G2 step cards).
 - **Deep woosh level (user, 2026-10-13):** deep woosh (Smooth Zoom In) at -15 dB (linear 0.031623), not -10. Applied to the 5 in entrevista.
@@ -442,8 +442,8 @@ Align wooshes by their measured energy PEAK (not file start); trim jingles to ~0
 - **Meta (user, 2026-10-13):** "always add the things you learn and feedback I give to the skill" — already the standing rule (SKILL.md "Keep learning"); applied to everything above in the same turn.
 - **"OA2 is not within margins" + "nothing is truly static" (user, 2026-10-13, said before):** I had only pulled OA2's overview camera back (fitcam). Redid it: removed the zoom-only fix, and during the 0.7 s overview move the title + 3 cards animate into a compact stack (60 px title gap, 40 px between cards, centred) while the camera zoom goes ×1.2: block 127–953 px, text 20 % bigger; the title fades in over the second half of the move so it never crosses the top edge. New posanim.jsx. Rule in SKILL.md rule 12 and graphics-style.md.
 - **Dark glow (user, 2026-10-13):** "fix that weird dark glow, it's supposed to be lighter". Glow Colors = Original Colors left an olive/brown ring (R 18 vs 2, G 101 vs 108 next to the title). Now Glow Colors = A&B, A [1,.97,.82], B [1,.9,.5], radius 80, intensity 1 on all 12 OA comps (glowlight.jsx); addglow.jsx default changed. The halo now lightens the BG.
-- **Reference study (user, 2026-10-13): paises baratos G45 Abertura is "the stuff I want to see"** (beautiful cards, Lato/Hagrid mix, globe). Full notes in graphics-style.md "REFERENCE COMP" section: two-zone layout, 4-level type hierarchy, 55 %-translucent dark-green cards with labels parented at z −20, X-rotation flip-in/out cascades (0.16 s stagger), key-card yellow highlight + pulse, shape-built 3D wireframe globe on spin/tilt nulls with pins synced to each card, push-in camera then a slow drift. Dump tool: scripts/_deep.jsx. Also: after a PC reboot the bridge panel must be reopened (Window → mcp-bridge-auto.jsx); while it's closed, commands stay "pending".
-- **"Make them pretty, follow margins, real art" (user, 2026-10-14, Onde aplicar):** rebuilt all 12 OA comps in place with the new art.jsx builder in the G45 Abertura vocabulary: left column (yellow Hagrid title with light glow, white Lato subtitle, translucent dark-green cards with yellow stroke flipping in on cue), right a living visual synced to the list (wireframe globe whose pins pop and which whips to face each place; or a checklist panel that ticks each item), push-in + drift camera, layout in screen px inside 150/100 margins. Found: a glow on the 3D Lato subtitle made it disappear on some frames → title-only glow. Backup: "Motions (backup antes arte G45).aep".
+- **Reference study (user, 2026-10-13): paises baratos G45 Abertura is "the stuff I want to see"** (beautiful cards, Lato/Lato Black mix, globe). Full notes in graphics-style.md "REFERENCE COMP" section: two-zone layout, 4-level type hierarchy, 55 %-translucent dark-green cards with labels parented at z −20, X-rotation flip-in/out cascades (0.16 s stagger), key-card yellow highlight + pulse, shape-built 3D wireframe globe on spin/tilt nulls with pins synced to each card, push-in camera then a slow drift. Dump tool: scripts/_deep.jsx. Also: after a PC reboot the bridge panel must be reopened (Window → mcp-bridge-auto.jsx); while it's closed, commands stay "pending".
+- **"Make them pretty, follow margins, real art" (user, 2026-10-14, Onde aplicar):** rebuilt all 12 OA comps in place with the new art.jsx builder in the G45 Abertura vocabulary: left column (yellow Lato Black title with light glow, white Lato subtitle, translucent dark-green cards with yellow stroke flipping in on cue), right a living visual synced to the list (wireframe globe whose pins pop and which whips to face each place; or a checklist panel that ticks each item), push-in + drift camera, layout in screen px inside 150/100 margins. Found: a glow on the 3D Lato subtitle made it disappear on some frames → title-only glow. Backup: "Motions (backup antes arte G45).aep".
 - **Art pass verified (2026-10-14):** all 12 OA comps rebuilt and audited (margins OK). Checklist panel ended rotated on Y and AE clipped it along a straight line → panels now end flat with a float. OA4 panel label changed to CHECKLIST (it repeated the title). Premiere SFX still match the OLD comps; re-sync after the user approves the look.
 - **THE STANDARD (user, 2026-10-14):** "beautiful, make this the standard for our designs moving forwards". The art-builder look (art.jsx) is now the default for every graphic: SKILL.md step 2 + rule 14, graphics-style.md new top section "THE STANDARD", memory updated.
 - **Camera (user, 2026-10-14):** "the slight zoom in is not part of our design system": snappy camera element to element (title, visual, each card on cue); only if it makes sense, a final open-up to the full picture with elements rearranging into the overview layout. SFX must be re-planned AFTER the camera change. graphics-style.md THE STANDARD + SKILL.md rule 14.

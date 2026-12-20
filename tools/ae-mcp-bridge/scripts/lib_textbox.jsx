@@ -71,18 +71,18 @@
                     boxes: [[10, 11], [9, 7, 8], [5, 4]], uniform: [[0, 1, 2]],
                     titleGap: [{ title: [12], box: 0, gap: 50, t: 7, move: "content" }, { title: [6], box: 1, gap: 50, t: 16, move: "content" }, { title: [3], box: 2, gap: 50, t: 27, move: "content" }] },
         "G21": { skip: [3, 4, 5, 6], boxes: [[5, 6]] },
-        "G25": { noReflow: [4, 5], hagridToLato: [4, 6], stacks: [{ m: [6, 5], t: 8, alignTo: [3], attach: { 4: 5 } }],
+        "G25": { noReflow: [4, 5], titleFontToLato: [4, 6], stacks: [{ m: [6, 5], t: 8, alignTo: [3], attach: { 4: 5 } }],
                  boxes: [[6, 5, 4]], titleGap: [{ title: [3, 8, 7], box: 0, gap: 70, t: 8, move: "content" }] },
         "G22": { stacks: [{ m: [11, 10, 9, 7, 8], t: 9.8, alignTo: [4] }], boxes: [[11, 10, 9, 7, 8]],
                  titleGap: [{ title: [4], box: 0, gap: 80, t: 9.8, move: "content" }] },
         // ---- Projeto de Pesquisa (centred comps re-laid-out as left blocks) ----
         "g5 copy 2": { skip: [7, 8, 9, 10], stacks: [{ m: [6], t: 30 }] },
-        "G26": { stacks: [{ m: [4, 8], t: 4.5 }, { m: [7, 6], t: 11.5 }], boxes: [[8], [7, 6]], hagridToLato: [6], titleGap: [{ title: [4], box: 0, gap: 80, t: 4.5 }] },
+        "G26": { stacks: [{ m: [4, 8], t: 4.5 }, { m: [7, 6], t: 11.5 }], boxes: [[8], [7, 6]], titleFontToLato: [6], titleGap: [{ title: [4], box: 0, gap: 80, t: 4.5 }] },
         "G27": { stacks: [{ m: [4, 11, 9], t: 10 }, { m: [5, 10, 8], t: 24 }], boxes: [[11, 9], [10, 8]],
                  titleGap: [{ title: [4], box: 0, gap: 80, t: 10 }, { title: [5], box: 1, gap: 80, t: 24 }] },
         "G28": { keepItalic: [5], noReflow: [5] },
         "G29": { textEdits: [{ layer: 10, find: "re:Pergunta[\\r\\u0003]1", repl: "Pergunta 1" }, { layer: 9, find: "re:Pergunta[\\r\\u0003]2", repl: "Pergunta 2" }, { layer: 8, find: "re:Pergunta[\\r\\u0003]3", repl: "Pergunta 3" }],
-                 hagridToLato: [17, 14, 13],
+                 titleFontToLato: [17, 14, 13],
                  justify: [{ layers: [10, 9, 8, 18, 17, 15, 14, 12, 16, 13, 11], mode: "center" }],
                  setPos: [{ layers: [10, 9, 8], y: -216 }, { layers: [17], z: -293 }],
                  centerX: [{ layers: [10, 18, 7, 17], x: -1040, t: 5 }, { layers: [9, 15, 4, 5, 14, 12], x: 960, t: 11 }, { layers: [8, 16, 6, 13, 11], x: 2960, t: 19 }],
@@ -109,13 +109,13 @@
                  centerX: [{ layers: [4, 3], x: "frame", t: 11 }, { layers: [9], mode: "group", x: "frame", t: 11 }],
                  boxes: [[8], [7], [6]], uniform: [[0, 1, 2]], alignTop: true, pad: 30, rows: [{ boxes: [0, 1, 2], gap: 30, center: true, t: 11 }],
                  titleGap: [{ title: [3, 4, 9], box: 0, gap: 60, t: 11 }] },
-        "G35": { skip: [3, 4, 5, 6], hagridToLato: [13, 14], stacks: [{ m: [8, 9], t: 17, alignTo: [14] }, { m: [14], t: 17 }, { m: [13, 12, 11, 10], t: 17 }],
+        "G35": { skip: [3, 4, 5, 6], titleFontToLato: [13, 14], stacks: [{ m: [8, 9], t: 17, alignTo: [14] }, { m: [14], t: 17 }, { m: [13, 12, 11, 10], t: 17 }],
                  boxes: [[14], [13, 12, 11, 10]], boxPad: { 0: { bottom: 12 } }, titleGap: [{ title: [8, 9], box: 0, gap: 80, t: 17 }] },
         "G36": { stacks: [{ m: [3], t: 10 }, { m: [4], t: 7 }, { m: [5], t: 3 }, { m: [6], t: 1 }] },
         "G1 Copy 10": { boxes: [[10, 9, 8, 7, 6, 5, 4]] },
-        "G37": { noReflow: [6, 5], hagridToLato: [6, 5], boxes: [[6, 3, 5]], titleGap: [{ title: [4], box: 0, gap: 60, t: 10 }] },
+        "G37": { noReflow: [6, 5], titleFontToLato: [6, 5], boxes: [[6, 3, 5]], titleGap: [{ title: [4], box: 0, gap: 60, t: 10 }] },
         // ---- paises baratos (hand-made comps) ----
-        "pb:G20": { hagridToLato: [9], justify: [{ layers: [4, 5], mode: "center" }],
+        "pb:G20": { titleFontToLato: [9], justify: [{ layers: [4, 5], mode: "center" }],
                     stacks: [{ m: [10, 9], t: 4 }, { m: [8, 7, 6], t: 8.5 }],
                     centerX: [{ layers: [5], x: "frame", t: 4 }, { layers: [4], x: "frame", t: 8.5 }, { layers: [10, 9], mode: "group", x: "frame", t: 4 }, { layers: [8, 7, 6], mode: "group", x: "frame", t: 8.5 }],
                     boxes: [[10, 9], [8, 7, 6]],
@@ -124,7 +124,7 @@
                     centerX: [{ layers: [7], x: "frame", t: 5 }, { layers: [5], x: "frame", t: 5 }, { layers: [6], x: "frame", t: 13.5 }, { layers: [4, 3], mode: "group", x: "frame", t: 13.5 }],
                     boxes: [[4, 3]], titleGap: [{ title: [6], box: 0, gap: 60, t: 13.5, move: "content" }] },
         "pb:G24": { stacks: [{ m: [17, 11, 16, 9, 15, 8], t: 12 }, { m: [3], t: 30, alignTo: [14] }, { m: [14, 10, 13, 12], t: 30 }],
-                    inline: [{ layer: 7, after: 11, t: 12, space: 30 }, { layer: 6, after: 9, t: 12, space: 30 }], hagridToLato: [6, 7],
+                    inline: [{ layer: 7, after: 11, t: 12, space: 30 }, { layer: 6, after: 9, t: 12, space: 30 }], titleFontToLato: [6, 7],
                     boxes: [[17, 11, 7, 16, 9, 6, 15, 8], [14, 10, 13, 12]],
                     titleGap: [{ title: [3], box: 1, gap: 60, t: 30, move: "content" }] },
         "pb:G25": { stacks: [{ m: [7, 6, 5, 4, 3], t: 8 }], boxes: [[5, 4, 3]], titleGap: [{ title: [7, 6], box: 0, gap: 60, t: 8, move: "content" }] },
@@ -132,11 +132,11 @@
                     centerX: [{ layers: [5, 9, 14, 13], px: 270, t: 10 }, { layers: [4, 8, 16, 11, 10], px: 960, t: 10 }, { layers: [3, 7, 15, 12], px: 1650, t: 10 }],
                     boxes: [[9, 14, 13], [8, 16, 11, 10], [7, 15, 12]], uniform: [[0, 1, 2]], alignTop: true, boxCenter: true,
                     boxPad: { 0: { top: 300 }, 1: { top: 300 }, 2: { top: 300 } } },
-        "pb:G37": { skip: [12, 13], hagridToLato: [8, 15], justify: [{ layers: [8, 9, 10, 11, 14, 15, 16, 17, 18, 19, 20], mode: "center" }],
+        "pb:G37": { skip: [12, 13], titleFontToLato: [8, 15], justify: [{ layers: [8, 9, 10, 11, 14, 15, 16, 17, 18, 19, 20], mode: "center" }],
                     centerX: [{ layers: [14], like: 15, t: 30 }, { layers: [8, 10], like: 9, t: 20 }, { layers: [11], like: 16, t: 20 }],
                     boxes: [[11, 16], [9, 8, 10], [15]], uniform: [[0, 1, 2]], alignTop: true, boxCenter: true, pad: 40,
                     grow: [{ box: 2, to: [15, 14, 13, 12], toX: [15, 14], t0: 25.1, t1: 25.6 }] },
-        "pb:G39": { hagridToLato: [9, 5], justify: [{ layers: [8, 7], mode: "center" }],
+        "pb:G39": { titleFontToLato: [9, 5], justify: [{ layers: [8, 7], mode: "center" }],
                     stacks: [{ m: [12, 11, 10], t: 7, alignTo: [3] }, { m: [6, 5, 4], t: 18 }],
                     inline: [{ layer: 9, after: 10, t: 7, space: 24 }],
                     centerX: [{ layers: [8], x: "frame", t: 18 }, { layers: [7], x: "frame", t: 18 }, { layers: [6, 5, 4], mode: "group", x: "frame", t: 18 }],
@@ -145,7 +145,7 @@
         "pb:G40": { latoKeepCase: [9, 8], noReflow: [9, 8], justify: [{ layers: [9, 8], mode: "center" }], stacks: [{ m: [7, 6], t: 18 }],
                     centerX: [{ layers: [9], x: "frame", t: 18 }, { layers: [8], x: "frame", t: 18 }, { layers: [7, 6], mode: "group", x: "frame", t: 18 }],
                     boxes: [[9, 8], [7, 6]], titleGap: [{ title: [9, 8], box: 1, gap: 100, t: 18, move: "content" }] },
-        "pb:G43": { hagridToLato: [6, 5, 4], stacks: [{ m: [6, 5, 4], t: 14, alignTo: [3] }], boxes: [[6, 5, 4]] }
+        "pb:G43": { titleFontToLato: [6, 5, 4], stacks: [{ m: [6, 5, 4], t: 14, alignTo: [3] }], boxes: [[6, 5, 4]] }
     };
 
     var CHAR_ATTRS = ["font", "fontSize", "fillColor", "applyFill", "strokeColor", "applyStroke", "strokeWidth", "strokeOverFill",
@@ -493,14 +493,14 @@
         prop.setValue(doc);
         return true;
     }
-    // Hagrid is for UPPERCASE titles only: turn Hagrid runs inside body text/captions into yellow Lato, sentence case
-    function hagridToLato(L, noCap, keepCase) {
+    // Lato Black is for UPPERCASE titles only: turn Lato Black runs inside body text/captions into yellow Lato, sentence case
+    function titleFontToLato(L, noCap, keepCase) {
         return restyleText(L, function (text, chars) {
             var a = text.split(""), changed = false, anyH = false;
-            for (var h = 0; h < chars.length; h++) if (!/^Hagrid/i.test(chars[h].font || "")) { try { chars[h].fontCapsOption = FontCapsOption.FONT_NORMAL_CAPS; } catch (e) {} }
+            for (var h = 0; h < chars.length; h++) if (!/^Lato-Black/i.test(chars[h].font || "")) { try { chars[h].fontCapsOption = FontCapsOption.FONT_NORMAL_CAPS; } catch (e) {} }
             for (var i = 0; i < chars.length; i++) {
-                if (!chars[i].font || !/^Hagrid/i.test(chars[i].font)) continue;
-                var runStart = (i === 0 || !/^Hagrid/i.test(chars[i - 1].font || ""));
+                if (!chars[i].font || !/^Lato-Black/i.test(chars[i].font)) continue;
+                var runStart = (i === 0 || !/^Lato-Black/i.test(chars[i - 1].font || ""));
                 chars[i].font = "Lato-Regular"; chars[i].fillColor = YELLOW; chars[i].applyFill = true;
                 try { chars[i].fontCapsOption = FontCapsOption.FONT_NORMAL_CAPS; } catch (e) {}
                 var lower = a[i].toLowerCase();
@@ -542,7 +542,7 @@
         if (spec.textEdits) for (var te0 = 0; te0 < spec.textEdits.length; te0++) editDefs.push({ id: comp.layer(spec.textEdits[te0].layer).id, find: spec.textEdits[te0].find, repl: spec.textEdits[te0].repl });
         var inlRaw = []; if (spec.inline) for (var in0 = 0; in0 < spec.inline.length; in0++) inlRaw.push(comp.layer(spec.inline[in0].layer).id);
         var latoKeepIds = ids(spec.latoKeepCase || []);
-        var latoIds = ids(spec.hagridToLato), justDefs = [], posDefs = [], cxDefs = [];
+        var latoIds = ids(spec.titleFontToLato), justDefs = [], posDefs = [], cxDefs = [];
         if (spec.justify) for (var jd0 = 0; jd0 < spec.justify.length; jd0++) justDefs.push({ m: ids(spec.justify[jd0].layers), mode: spec.justify[jd0].mode });
         if (spec.setPos) for (var sp0 = 0; sp0 < spec.setPos.length; sp0++) posDefs.push({ m: ids(spec.setPos[sp0].layers), y: spec.setPos[sp0].y, z: spec.setPos[sp0].z });
         if (spec.centerX) for (var cx0 = 0; cx0 < spec.centerX.length; cx0++) { var CX0 = spec.centerX[cx0]; cxDefs.push({ m: ids(CX0.layers), mode: CX0.mode || "each", x: CX0.x, px: CX0.px, like: CX0.like !== undefined ? ids([CX0.like]) : null, t: CX0.t }); }
@@ -566,7 +566,7 @@
             var doc = L.property("ADBE Text Properties").property("ADBE Text Document").value;
             if (has(keepItalicIds, oldId)) opts.keepItalic = true;
             if (has(noReflowIds, oldId)) opts.reflow = false;
-            if (opts.reflow === undefined) opts.reflow = !/^Hagrid/i.test(doc.font) && !isNumberList(doc.text);
+            if (opts.reflow === undefined) opts.reflow = !/^Lato-Black/i.test(doc.font) && !isNumberList(doc.text);
             var res = rebuildText(comp, L, opts);
             idMap[oldId] = res.layer.id;
             res.oldId = oldId;
@@ -633,16 +633,16 @@
             }
             log.push(comp.name + " shared width " + Math.round(wMax) + " for " + SW.length + " layers");
         }
-        // Hagrid is for titles only and always fully UPPERCASE
+        // Lato Black is for titles only and always fully UPPERCASE
         for (var hc = 1; hc <= comp.numLayers; hc++) {
             var HL = comp.layer(hc); if (!(HL instanceof TextLayer) || has(skipIds, HL.id)) continue;
             var hp = HL.property("ADBE Text Properties").property("ADBE Text Document"), hd = hp.value;
-            if (!/^Hagrid/i.test(hd.font) || hd.text.toUpperCase() === hd.text || hd.fontCapsOption === FontCapsOption.FONT_ALL_CAPS) continue;
+            if (!/^Lato-Black/i.test(hd.font) || hd.text.toUpperCase() === hd.text || hd.fontCapsOption === FontCapsOption.FONT_ALL_CAPS) continue;
             var hb = HL.sourceRectAtTime(Math.max(HL.inPoint, 0), false);
             try { hd.fontCapsOption = FontCapsOption.FONT_ALL_CAPS; hp.setValue(hd); } catch (e) { continue; }
             var ha = HL.sourceRectAtTime(Math.max(HL.inPoint, 0), false);
             shiftProp(HL.property("ADBE Transform Group").property("ADBE Anchor Point"), ha.left - hb.left, ha.top - hb.top);
-            log.push(comp.name + " '" + HL.name + "' Hagrid -> ALL CAPS");
+            log.push(comp.name + " '" + HL.name + "' Lato Black -> ALL CAPS");
         }
         // paragraphs continued by another layer: justify their last line too
         var FLs = members(fullLastIds);
@@ -651,15 +651,15 @@
             fd.justification = ParagraphJustification.FULL_JUSTIFY_LASTLINE_FULL; fp.setValue(fd);
             log.push(comp.name + " '" + FLs[jf].name + "' last line justified");
         }
-        // text edits (same length, styles kept), Hagrid->Lato, justification overrides, absolute y/z
+        // text edits (same length, styles kept), Lato Black->Lato, justification overrides, absolute y/z
         for (var e1 = 0; e1 < editDefs.length; e1++) {
             var ED = editDefs[e1], EL = members([ED.id])[0];
             if (restyleText(EL, function (t) { var f = ED.find.indexOf("re:") === 0 ? new RegExp(ED.find.substr(3)) : ED.find; var nt = t.replace(f, ED.repl); return nt !== t ? nt : null; })) log.push(comp.name + " text '" + ED.find + "' -> '" + ED.repl + "'");
         }
         var LL2 = members(latoIds);
         var inlIds = []; for (var in1 = 0; in1 < inlRaw.length; in1++) inlIds.push(members([inlRaw[in1]])[0].id);
-        var LK = members(latoKeepIds); for (var e7 = 0; e7 < LK.length; e7++) if (hagridToLato(LK[e7], true, true)) log.push(comp.name + " '" + LK[e7].name + "' Hagrid -> yellow Lato (case kept)");
-        for (var e2 = 0; e2 < LL2.length; e2++) if (hagridToLato(LL2[e2], ("|" + inlIds.join("|") + "|").indexOf("|" + LL2[e2].id + "|") >= 0)) log.push(comp.name + " '" + LL2[e2].name + "' Hagrid -> yellow Lato");
+        var LK = members(latoKeepIds); for (var e7 = 0; e7 < LK.length; e7++) if (titleFontToLato(LK[e7], true, true)) log.push(comp.name + " '" + LK[e7].name + "' Lato Black -> yellow Lato (case kept)");
+        for (var e2 = 0; e2 < LL2.length; e2++) if (titleFontToLato(LL2[e2], ("|" + inlIds.join("|") + "|").indexOf("|" + LL2[e2].id + "|") >= 0)) log.push(comp.name + " '" + LL2[e2].name + "' Lato Black -> yellow Lato");
         for (var e3 = 0; e3 < justDefs.length; e3++) {
             var JM = members(justDefs[e3].m);
             for (var e4 = 0; e4 < JM.length; e4++) {

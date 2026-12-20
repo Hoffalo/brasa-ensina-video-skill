@@ -53,7 +53,7 @@ escapes, or the text turns to gibberish.
 
 ## Building new list / pill / column comps fast: `build_list.py <config.json>`
 - Duplicates a house-style template comp (BG + Null + camera, e.g. G25), removes its content, and builds:
-  a Hagrid title (auto-shrunk to ≤1500 px), items in Lato with yellow-bold highlights, yellow numbers, italic
+  a Lato Black title (auto-shrunk to ≤1500 px), items in Lato with yellow-bold highlights, yellow numbers, italic
   ONLY on foreign terms (`it:[...]`), a yellow box (list), pills (`layout:"pills"`) or two boxed columns
   (`layout:"cols"`). It also adds house entrances (≤40 px rise, 0.4 s) on each item's cue time and optional
   strike-throughs (`strike_t`). The layout is computed in screen px through the 3D camera (probe → k).
@@ -117,7 +117,7 @@ LINE 2"}}`, which centre-justifies
 - Short justified lines open big word gaps: widen the box (`ops boxw`), shrink the font slightly, or rewrite the text
   as ONE paragraph (old hard returns around a style change survive the reflow). Paragraphs that share a column share
   the box width, scale and font size.
-- `ops text` resets fontCapsOption, so pass `allcaps:true` for Hagrid layers that relied on All Caps.
+- `ops text` resets fontCapsOption, so pass `allcaps:true` for Lato Black layers that relied on All Caps.
 
 ## Before handing the comps over (CHECKPOINT 2)
 - **Check every graphic's CONTENT against the transcript** (names, spellings, which example goes with which point),
@@ -130,7 +130,7 @@ LINE 2"}}`, which centre-justifies
 - Text running off-frame, or a left-aligned title floating mid-frame.
 - An empty first second at the start of a comp.
 - Values touching the right margin.
-- Mixed-case Hagrid.
+- Mixed-case Lato Black.
 - Italic on Portuguese words (any), or a foreign term left upright (should be italic).
 - Glyph gibberish from non-ASCII scripts.
 - Stretched animations after a retime.
@@ -164,8 +164,8 @@ LINE 2"}}`, which centre-justifies
 ## Art builder (G45 vocabulary): `art.jsx` + driver `build_art_oa.py` (Onde aplicar configs = template)
 - Rebuilds a comp IN PLACE (keeps the comp item, camera rig and BG; Premiere links survive). ART config:
   `{comp, title, sub?, kind:"card"|"label"|"head", items:[{text, t, hl, lines:[{text,t,hl}]}], visual, signs}`.
-  - kind "label": centred Hagrid labels (region lists). "card": Lato sentences, "N." number in yellow Hagrid, hl
-    words yellow Lato Bold. "head": Hagrid header + Lato lines arriving on their own cues.
+  - kind "label": centred Lato Black labels (region lists). "card": Lato sentences, "N." number in yellow Lato Black, hl
+    words yellow Lato Bold. "head": Lato Black header + Lato lines arriving on their own cues.
   - visual "globe": pins `{name, lat, lon, t}` pop on their cue; `face:[[t, lon, lat]]` whips the globe to face each
     place; `ripple: t` pulses all pins. Signs for this rig: `{"spin": -1, "tilt": 1}` (verified on OA1).
   - visual "check": a translucent panel that flips in like a card and ends flat, one row per item: the box fills

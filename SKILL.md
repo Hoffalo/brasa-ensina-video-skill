@@ -92,8 +92,9 @@ frames to verify, save, and report. Details: sfx-transitions.md.
 5. **SFX on every animation and movement,** captions included. No exceptions. **Every SFX plays to its end (or until it can no longer be heard); never cut a tail.** (Exception: CRT-transition glitches stay cut to the TR length.) Lengths are in references/sfx-lengths.tsv. Wooshes = camera movement only (one long woosh per move, sized to it). Graphics/text movement → videogame sounds/jingles. **Main points (list items, pills, columns) get video-game jingles; UI clicks only for small info and out animations** (clicks get lost on main points). Anime sword hit only for static Premiere-animated text (G0 cards).
 6. **Left-aligned = positioned left.** A one-line-title section can look centred, then animate to left when the layout
    grows (centerphase.jsx). Title + subtitle + ONE box = a centred block, with the box text left-aligned inside.
-7. **Correct capitalisation** on every label ("Custo de vida"). **Hagrid is ONLY for titles and ALWAYS UPPERCASE.**
-   Highlight words with yellow Lato instead.
+7. **Correct capitalisation** on every label ("Custo de vida"). **Lato Black is ONLY for titles and ALWAYS UPPERCASE.**
+   Highlight words with yellow Lato instead. The Hagrid font is banned (2026-12-20): never use it, and switch any
+   Hagrid layer found in an older project or template to Lato Black.
 8. **House timing:** ~0.35–0.5 s moves and fades, eases 16.67 / 81–100. No slow drifts.
    **Keyframe curves are ALWAYS RIGHT-SKEWED:** the key a move LEAVES gets LOW out-influence (text 16.67, camera
    ≤33) and the key it ARRIVES at gets HIGH in-influence (90–100). That gives a fast start and a long soft landing.
@@ -117,7 +118,7 @@ frames to verify, save, and report. Details: sfx-transitions.md.
     - Before showing ANY comp: run `audit_layout.py` (all rests) and look at a contact sheet. Zero findings.
     Every comp opens with content within ~0.3 s.
 14. **Design standard = graphics-style.md "THE STANDARD" (follow it number by number).** Left column (yellow
-    Hagrid title, Lato subtitle, a stack of translucent cards flipping in on cue) + a right visual synced to the list
+    Lato Black title, Lato subtitle, a stack of translucent cards flipping in on cue) + a right visual synced to the list
     (globe / checklist). Camera: title shot (left-positioned) → ONE 0.7 s move to the full composition → static
     while the frame builds. Never per-card shots, zooms into details, staged spacing, push-ins or drifts. Read its
     §8 "Mistakes made" list before building.

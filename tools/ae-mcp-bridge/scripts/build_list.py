@@ -45,7 +45,7 @@ glow = cfg.get("glowFrom", "antes de escrever")
 # probe the z=0 plane (camera static at its final pose)
 ops(C, [{"op": "nullkeys", "keys": [[0, cfg.get("keepNull", [1245, -174, -381])]]},
         {"op": "addtext", "name": "_probeL", "text": "Hx", "font": "Lato-Regular", "size": 100, "just": "L", "c": [0, 0, 0]},
-        {"op": "addtext", "name": "_probeH", "text": "HX", "font": "Hagrid-Extrabold", "size": 100, "just": "L", "c": [0, 0, 0]}])
+        {"op": "addtext", "name": "_probeH", "text": "HX", "font": "Lato-Black", "size": 100, "just": "L", "c": [0, 0, 0]}])
 pb = bbox(C, 0.5, ["_probeL", "_probeH"])
 k = pb["_probeL"]["k"]
 sL, wL = pb["_probeL"]["s"], pb["_probeL"]["w"]
@@ -60,14 +60,14 @@ G = cfg.get("gap_px", 30)
 mk = []; names = []
 T = cfg.get("title")
 if T:
-    mk.append({"op": "addtext", "name": "Titulo", "text": T["text"], "font": "Hagrid-Extrabold", "size": title_size,
+    mk.append({"op": "addtext", "name": "Titulo", "text": T["text"], "font": "Lato-Black", "size": title_size,
                "color": Y if T.get("color", "Y") == "Y" else W, "just": "C", "c": [0, 0, 0], "glowFrom": glow})
 lay = cfg.get("layout", "list")
 groups = []   # list of lists of layer names (one box per group)
 def add_item(nm, it, font_px=None, hag=False, center=False):
     sz = (title_size * 0.62) if hag else item_size
     if font_px: sz = item_size * font_px
-    mk.append({"op": "addtext", "name": nm, "text": it["text"], "font": "Hagrid-Extrabold" if hag else "Lato-Regular", "size": sz,
+    mk.append({"op": "addtext", "name": nm, "text": it["text"], "font": "Lato-Black" if hag else "Lato-Regular", "size": sz,
                "color": Y if hag else W, "just": "C" if center else "L", "c": [0, 0, 0], "glowFrom": glow})
     if not hag:
         mk.append({"op": "text", "layer": nm, "runs": runs_for(it["text"], it.get("hl"), it.get("it"), it.get("num"))})
