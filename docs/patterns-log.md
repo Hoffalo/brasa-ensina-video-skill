@@ -474,3 +474,7 @@ Align wooshes by their measured energy PEAK (not file start); trim jingles to ~0
   with the shared vinheta sounds kept identical and a unique reveal (Musical 08 + marimba). sfx-transitions.md.
 - **AE comp import works from ExtendScript:** `app.project.importAEComps(aepPath, [compNames], bin)` through Premiere's
   execute_extendscript imported a comp (so "no MCP tool imports AE comps" has a workaround). tooling.md.
+- **Trilhas graphics (user, 2026-12-20):** "same animation/keyframe/camera criteria, own identity, blue, with the
+  trilha art and the grid". New `mk_trilhas_rig.jsx` (rig comps from an empty project), art.jsx `dark` theme +
+  `trail` and `matrix` visuals, `mk_g0_trilhas.jsx`. Built T1–T6 + 6 G0 cards for videoaula organizacao (44 % of
+  runtime). graphics-build.md "Trilhas de GG".

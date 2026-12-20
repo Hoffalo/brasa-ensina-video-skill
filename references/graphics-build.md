@@ -191,6 +191,24 @@ LINE 2"}}`, which centre-justifies
 - SFX must be re-planned after an art rebuild (camera moves and event times change): cards flip on the item cues,
   pins pop / checks tick on the same cues, and one car-pass woosh per comp for the title → overview move.
 
+## Trilhas de GG (blue theme, 2026-12-20): new project from scratch
+- `mk_trilhas_rig.jsx` (RIG `{comps:[{name, dur}], folder}`) creates rig comps in an empty project: 1920x1080 60 fps,
+  "BG Trilhas" (3D solid at z 1200, scale 400 %, blue Ramp + faint white Grid 9 %), the faint trilha art on the BG
+  plane ("BG trilha" dashed path + "BG bandeira 1/2", 16–22 %), and the house rig (Camera Null at [960,540,-2000],
+  Camera at [0,0,-1400], zoom 2344.5466). art.jsx then fills each comp (it keeps every layer named BG*).
+- art.jsx takes `dark` = the theme fill ([0.03,0.07,0.25] for the trilhas) and two new visuals:
+  - `trail` (`stations:[{t}]`, default = item cues): faint dashed guide, a yellow dashed trail that draws itself
+    station to station (trim lands exactly on each station, lengths sampled from the beziers), numbered stations that
+    pop on their cue, a flag on the last one. For lists that are a progression (pilares, OKR → tarefa, kanban).
+  - `matrix` (`x, y, quads:[{pos:TL|TR|BL|BR, label, t, key}]`): 2x2 grid with drawn axes; each quadrant pops and
+    fills on its cue, the `key` one turns yellow with dark text. Labels split on \r into one layer per line (a
+    multi-line 3D point text got a huge leading).
+  - Keep long titles off the visual: the matrix sat under "ESFORÇO × IMPACTO" (1070 px); a short title + the long
+    name as subtitle fixed it ("PRIORIZAÇÃO" / "Matriz de esforço × impacto").
+- `mk_g0_trilhas.jsx` (G0 `{cards:[{name, text}]}`) builds G0 cards from scratch: 3840x2160, Lato Black 170 yellow,
+  yellow 10 px box with the dark-blue fill at 78 %, no glow.
+- Driver used for videoaula organizacao: VM-side `artrun.py cfg.json` (writes the ASCII `$.global.ART` wrapper).
+
 ## Justifying sentences built from fragments: `mergejust.jsx` (Bolsas EUA, 2026-10-14)
 - A multi-line sentence assembled from separate point-text layers (one per highlight word or per spoken chunk)
   is NOT justified, even if every layer is left-aligned: lines come out ragged. The user counts that as

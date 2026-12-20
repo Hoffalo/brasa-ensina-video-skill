@@ -4,12 +4,13 @@
 // panel (each row ticks on its cue). Camera: push-in then slow drift. Light glow on title/subtitle only.
 // Everything is laid out in SCREEN px at the rest pose and converted through the camera (k = world units per px).
 // $.global.ART = {comp, title, sub, items:[{text, t, hl:[...], lines:[{text,t,hl}]}], kind:"card"|"label"|"head",
-//   visual:{type:"globe", pins:[{lat,lon,t,name}], face:[[t,lon,lat]...]} | {type:"check", label}, signs:{spin,tilt}}
+//   visual:{type:"globe", pins:[{lat,lon,t,name}], face:[[t,lon,lat]...]} | {type:"check", label} | {type:"trail", stations:[{t}]}
+//   | {type:"matrix", x, y, quads:[{pos:"TL"|"TR"|"BL"|"BR", label, t, key}]}, signs:{spin,tilt}, dark:[r,g,b]}
 (function () {
     var A = $.global.ART, c = null, log = [];
     for (var i = 1; i <= app.project.numItems; i++) { var it = app.project.item(i); if (it instanceof CompItem && it.name === A.comp) c = it; }
     if (!c) return JSON.stringify({ status: "error", message: "no comp " + A.comp });
-    var DUR = c.duration, YEL = [1, 0.8, 0.01], DG = [0.02, 0.25, 0.07], OFF = [0.95, 0.95, 0.95];
+    var DUR = c.duration, YEL = [1, 0.8, 0.01], DG = A.dark || [0.02, 0.25, 0.07], OFF = [0.95, 0.95, 0.95];   // A.dark = series theme (trilhas GG: [0.03, 0.07, 0.25])
     var MX = 150, MY = 100;                          // design margins (safe margin is 100/80; keep air for the drift)
     // ---------- camera rig ----------
     var cam = null, nul = null;
@@ -213,6 +214,84 @@
         pp2.setValueAtTime(vt, [pv[0], pv[1] - 90 * kp, pv[2]]); pp2.setValueAtTime(vt + 0.45, pv);
         ease(xr2, 40, 90); ease(pop, 40, 90); ease(pp2, 40, 90); home(panel);
         vrect = [vbx - PW / 2, vcy - PH / 2, vbx + PW / 2, vcy + PH / 2];
+    }
+    // ---------- trilhas GG visuals ----------
+    function rigNull(name) { var R0 = c.layers.addNull(); R0.name = name; R0.threeDLayer = true; R0.enabled = false; tg(R0).property("ADBE Anchor Point").setValue([0, 0, 0]); tg(R0).property("ADBE Position").setValue(W(vbx, vcy, 0)); return R0; }
+    function pop(L, t, peak) { var s0 = tg(L).property("ADBE Scale"); s0.setValueAtTime(t, [0, 0, 100]); s0.setValueAtTime(t + 0.3, [peak || 112, peak || 112, 100]); s0.setValueAtTime(t + 0.45, [100, 100, 100]); ease(s0, 40, 90); }
+    function fadeIn(L, t, d) { var o0 = tg(L).property("ADBE Opacity"); o0.setValueAtTime(t, 0); o0.setValueAtTime(t + (d || 0.3), 100); ease(o0, 33, 100); }
+    if (V.type === "trail") {
+        // A trail (trilha) that draws itself station by station: a faint dashed guide, the yellow trail on top, numbered
+        // stations popping on their cue and a flag at the last one. Stations default to the item cues.
+        var stn = V.stations || []; if (!stn.length) for (var s1 = 0; s1 < items.length; s1++) stn.push({ t: items[s1].t });
+        var NS = stn.length, TWd = Math.min(600, (1920 - MX) - vx0 - 40), THt = Math.min(560, 1080 - 2 * MY - 120), kt = K(0);
+        var spx = [];
+        for (var s2 = 0; s2 < NS; s2++) { var fr = NS > 1 ? s2 / (NS - 1) : 0, wig = (s2 > 0 && s2 < NS - 1) ? ((s2 % 2) ? -1 : 1) * THt * 0.14 : 0; spx.push([-TWd / 2 + fr * TWd, THt / 2 - fr * THt + wig]); }
+        var vv = [], vin = [], vout = [];
+        for (var s3 = 0; s3 < NS; s3++) { var pa = spx[Math.max(0, s3 - 1)], pb = spx[Math.min(NS - 1, s3 + 1)], tx = (pb[0] - pa[0]) / 5, ty = (pb[1] - pa[1]) / 5;
+            vv.push([spx[s3][0] * kt, spx[s3][1] * kt]); vin.push([-tx * kt, -ty * kt]); vout.push([tx * kt, ty * kt]); }
+        // cumulative length per station (sampled beziers) so the trim lands exactly on each station
+        var cum = [0];
+        for (var s4 = 0; s4 < NS - 1; s4++) { var P0 = vv[s4], P1 = [vv[s4][0] + vout[s4][0], vv[s4][1] + vout[s4][1]], P3 = vv[s4 + 1], P2 = [P3[0] + vin[s4 + 1][0], P3[1] + vin[s4 + 1][1]], ln = 0, pv0 = P0;
+            for (var u = 1; u <= 24; u++) { var tt = u / 24, mt = 1 - tt, bx0 = mt * mt * mt * P0[0] + 3 * mt * mt * tt * P1[0] + 3 * mt * tt * tt * P2[0] + tt * tt * tt * P3[0], by0 = mt * mt * mt * P0[1] + 3 * mt * mt * tt * P1[1] + 3 * mt * tt * tt * P2[1] + tt * tt * tt * P3[1];
+                ln += Math.sqrt((bx0 - pv0[0]) * (bx0 - pv0[0]) + (by0 - pv0[1]) * (by0 - pv0[1])); pv0 = [bx0, by0]; }
+            cum.push(cum[s4] + ln); }
+        var TOT = cum[NS - 1] || 1, trig = rigNull("Trilha rig");
+        function trailLayer(name, col, op, wdt, trimmed) {
+            var S = c.layers.addShape(); S.name = name; S.threeDLayer = true; S.parent = trig; tg(S).property("ADBE Anchor Point").setValue([0, 0, 0]); tg(S).property("ADBE Position").setValue([0, 0, 0]);
+            var g = S.property("ADBE Root Vectors Group").addProperty("ADBE Vector Group"), vc = g.property("ADBE Vectors Group");
+            var sh = new Shape(); sh.vertices = vv; sh.inTangents = vin; sh.outTangents = vout; sh.closed = false; vc.addProperty("ADBE Vector Shape - Group").property("ADBE Vector Shape").setValue(sh);
+            var st = vc.addProperty("ADBE Vector Graphic - Stroke"); st.property("ADBE Vector Stroke Color").setValue(col); st.property("ADBE Vector Stroke Width").setValue(wdt * kt); st.property("ADBE Vector Stroke Line Cap").setValue(2);
+            var ds = st.property("ADBE Vector Stroke Dashes"); ds.addProperty("ADBE Vector Stroke Dash 1").setValue(24 * kt); ds.addProperty("ADBE Vector Stroke Gap 1").setValue(18 * kt);
+            tg(S).property("ADBE Opacity").setValue(op);
+            if (trimmed) return vc.addProperty("ADBE Vector Filter - Trim").property("ADBE Vector Trim End");
+            return S;
+        }
+        var guide = trailLayer("Trilha guia", OFF, 22, 5, false); fadeIn(guide, vt, 0.35);
+        var te2 = trailLayer("Trilha", YEL, 90, 7, true); te2.setValueAtTime(0, 0); te2.setValueAtTime(stn[0].t, 0);
+        for (var s5 = 1; s5 < NS; s5++) { var ta = Math.max(stn[s5].t - 0.5, stn[s5 - 1].t + 0.1); te2.setValueAtTime(ta, 100 * cum[s5 - 1] / TOT); te2.setValueAtTime(stn[s5].t, 100 * cum[s5] / TOT); }
+        ease(te2, 40, 90);
+        for (var s6 = 0; s6 < NS; s6++) {
+            var zx = spx[s6][0], zy = spx[s6][1], last = s6 === NS - 1;
+            if (last) {   // flag at the end of the trail (the trilhas mark)
+                var fl = c.layers.addShape(); fl.name = "Trilha bandeira"; fl.threeDLayer = true; fl.parent = trig;
+                var fg = fl.property("ADBE Root Vectors Group").addProperty("ADBE Vector Group").property("ADBE Vectors Group");
+                var pole = fg.addProperty("ADBE Vector Shape - Rect"); pole.property("ADBE Vector Rect Size").setValue([9 * kt, 96 * kt]); pole.property("ADBE Vector Rect Position").setValue([0, -48 * kt]); pole.property("ADBE Vector Rect Roundness").setValue(4 * kt);
+                var tri = fg.addProperty("ADBE Vector Shape - Group"), s7 = new Shape(); s7.vertices = [[4 * kt, -96 * kt], [62 * kt, -77 * kt], [4 * kt, -58 * kt]]; s7.closed = true; tri.property("ADBE Vector Shape").setValue(s7);
+                fg.addProperty("ADBE Vector Graphic - Fill").property("ADBE Vector Fill Color").setValue(YEL);
+                tg(fl).property("ADBE Anchor Point").setValue([0, 0, 0]); tg(fl).property("ADBE Position").setValue([zx * kt, zy * kt, -12]); pop(fl, stn[s6].t, 115);
+            }
+            var mk = mkShape("Estacao " + (s6 + 1), "ell", 50, 50, -10, { fill: last ? YEL : DG, fillOp: 100, stroke: YEL, sw: 5 }); mk.parent = trig; tg(mk).property("ADBE Position").setValue([zx * kt, zy * kt, -10]); pop(mk, stn[s6].t);
+            var nt = mkText("Estacao " + (s6 + 1) + " num", String(s6 + 1), "Lato-Black", 26, last ? DG : YEL, "C", -20, null, 0); nt.parent = mk; tg(nt).property("ADBE Position").setValue([0, 26 * 0.36 * K(-20), -10]);
+        }
+        home(trig); vrect = [vbx - TWd / 2 - 40, vcy - THt / 2 - 130, vbx + TWd / 2 + 80, vcy + THt / 2 + 40];
+    }
+    if (V.type === "matrix") {
+        // 2x2 effort x impact matrix: quadrants appear empty with the axes, then each lights up on its cue.
+        var SQ = Math.min(520, (1920 - MX) - vx0 - 80, 1080 - 2 * MY - 160), GQ = 16, QS = (SQ - GQ) / 2, km = K(0), mrig = rigNull("Matriz rig");
+        var POS = { TL: [-1, -1], TR: [1, -1], BL: [-1, 1], BR: [1, 1] }, quads = V.quads || [];
+        for (var m1 = 0; m1 < quads.length; m1++) {
+            var qd = quads[m1], pp = POS[qd.pos], qx = pp[0] * (QS + GQ) / 2, qy = pp[1] * (QS + GQ) / 2;
+            var qL = mkShape("Quadrante " + qd.pos, "rect", QS, QS, 0, { round: 16, fill: DG, fillOp: 55, stroke: YEL, sw: 4 }); qL.parent = mrig; tg(qL).property("ADBE Position").setValue([qx * km, qy * km, 0]); fadeIn(qL, vt + 0.05 * m1, 0.3);
+            var qf = contents(qL).property("ADBE Vector Graphic - Fill"), qfc = qf.property("ADBE Vector Fill Color"), qfo = qf.property("ADBE Vector Fill Opacity");
+            // one text layer per line (a multi-line 3D point text got a huge leading), lines 32 px apart, block centred
+            var qlines = qd.label.split(/\r|\n/), QLP = 26, QLH = 32;
+            for (var ql = 0; ql < qlines.length; ql++) {
+                var qlab = mkText("Quadrante " + qd.pos + " label " + (ql + 1), qlines[ql], "Lato-Black", QLP, qd.key ? DG : OFF, "C", -12, null, 10); qlab.parent = qL;
+                var qyy = QLP * CAP / 2 + (ql - (qlines.length - 1) / 2) * QLH; tg(qlab).property("ADBE Position").setValue([0, qyy * K(-12), -12]); fadeIn(qlab, qd.t, 0.25);
+            }
+            var qs2 = tg(qL).property("ADBE Scale"); qs2.setValueAtTime(qd.t, [100, 100, 100]); qs2.setValueAtTime(qd.t + 0.18, [107, 107, 100]); qs2.setValueAtTime(qd.t + 0.4, [100, 100, 100]); ease(qs2, 40, 90);
+            qfo.setValueAtTime(qd.t, 55); qfo.setValueAtTime(qd.t + 0.25, qd.key ? 100 : 85); ease(qfo, 40, 90);
+            if (qd.key) { qfc.setValueAtTime(qd.t, DG); qfc.setValueAtTime(qd.t + 0.25, YEL); ease(qfc, 40, 90); }
+        }
+        // axes: arrows along the left (impact, up) and bottom (effort, right) edges, drawn on with the grid
+        var ax0 = -SQ / 2 - 26, ay0 = SQ / 2 + 26;
+        var axs = mkShape("Matriz eixos", "path", 0, 0, 0, { pts: [[ax0, -SQ / 2], [ax0, ay0], [SQ / 2, ay0]], stroke: YEL, sw: 4, trim: true }); axs.parent = mrig; tg(axs).property("ADBE Position").setValue([0, 0, 0]);
+        var ate = contents(axs).property("ADBE Vector Filter - Trim").property("ADBE Vector Trim End"); ate.setValueAtTime(vt, 0); ate.setValueAtTime(vt + 0.55, 100); ease(ate, 40, 90);
+        var ah1 = mkShape("Matriz seta y", "path", 0, 0, 0, { pts: [[ax0 - 11, -SQ / 2 + 14], [ax0, -SQ / 2], [ax0 + 11, -SQ / 2 + 14]], stroke: YEL, sw: 4 }); ah1.parent = mrig; tg(ah1).property("ADBE Position").setValue([0, 0, 0]); fadeIn(ah1, vt + 0.45, 0.2);
+        var ah2 = mkShape("Matriz seta x", "path", 0, 0, 0, { pts: [[SQ / 2 - 14, ay0 - 11], [SQ / 2, ay0], [SQ / 2 - 14, ay0 + 11]], stroke: YEL, sw: 4 }); ah2.parent = mrig; tg(ah2).property("ADBE Position").setValue([0, 0, 0]); fadeIn(ah2, vt + 0.45, 0.2);
+        var xl = mkText("Matriz eixo x", V.x || "ESFOR\u00C7O", "Lato-Black", 24, YEL, "C", 0, null, 40); xl.parent = mrig; tg(xl).property("ADBE Position").setValue([0, (ay0 + 46) * km, 0]); fadeIn(xl, vt + 0.3, 0.3);
+        var yl = mkText("Matriz eixo y", V.y || "IMPACTO", "Lato-Black", 24, YEL, "C", 0, null, 40); yl.parent = mrig; tg(yl).property("ADBE Position").setValue([(ax0 - 30) * km, 0, 0]); tg(yl).property("ADBE Rotate Z").setValue(-90); fadeIn(yl, vt + 0.3, 0.3);
+        home(mrig); vrect = [vbx - SQ / 2 - 90, vcy - SQ / 2 - 20, vbx + SQ / 2 + 20, vcy + SQ / 2 + 90];
     }
     // ---------- camera: snappy shots element to element (+ optional reveal). Linear spatial, leave out 20 / arrive in 100.
     var np = tg(nul).property("ADBE Position"); while (np.numKeys) np.removeKey(1);
