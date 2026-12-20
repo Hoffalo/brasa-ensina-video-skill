@@ -31,11 +31,13 @@ Read the reference file for a step before starting it:
 | Any step: tools, APIs, gotchas | [references/tooling.md](references/tooling.md) |
 
 ## Setup (check once per session)
-- **AE: the `aftereffects` MCP** (@kumoproductions/mcp-aftereffects; since 2026-12-20). Start with `ae_context` and
-  `ae_catalog`, render checks with `ae_render_frame`, save with `ae_save_project`. The old ScriptUI bridge
-  (`run.sh` / `ae_command.json`) is retired: never use it. Running the house .jsx scripts needs the server's eval
-  option; if it is off, ask the user (tooling.md). If the MCP's tools are missing, tell the user (the Claude app must
-  be restarted after adding it to the config); don't work around it.
+- **AE bridge (PRIMARY):** AE open with the "mcp-bridge-auto" ScriptUI panel running. Run scripts with
+  `~/Documents/ae-mcp-bridge/run.sh <script.jsx> [undoName]`; scripts live in `~/Documents/ae-mcp-bridge/scripts/`.
+  If the bridge doesn't answer, ask the user to open the panel and go through the checks in tooling.md.
+- **AE fallback: the `aftereffects` MCP** (@kumoproductions/mcp-aftereffects). Only OFFER it (never switch on your
+  own) when (a) the bridge still doesn't work after the tooling.md checks, or (b) an effect or operation doesn't work
+  or doesn't make sense through the bridge's scripts. The bridge stays the primary; go back to it once it works.
+  How to use the fallback: tooling.md "AE fallback".
 - **Premiere MCP:** `verify_premiere_connection` first. Most tools are reached via `search_tools` + `invoke_tool`;
   `execute_extendscript` is available for bulk operations.
 - **Python:** `C:/Users/lolo/AppData/Local/Programs/Python/Python312/python.exe` (faster-whisper on the GPU, pypdf).

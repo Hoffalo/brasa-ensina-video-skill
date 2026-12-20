@@ -8,8 +8,7 @@ Premiere. O Claude para num checkpoint ao fim de cada etapa para você revisar.
 - `SKILL.md`: o fluxo de trabalho, os checkpoints e as regras fundamentais (é o que o Claude lê primeiro)
 - `references/`: as regras detalhadas de cada etapa (corte, estilo dos gráficos = **THE STANDARD**, construção dos
   gráficos, SFX, ferramentas)
-- `tools/ae-mcp-bridge/scripts/`: os scripts que a skill usa (o painel ponte antigo continua na pasta, mas foi
-  aposentado: o After Effects agora é controlado pelo MCP `aftereffects`)
+- `tools/ae-mcp-bridge/`: o painel ponte do After Effects e os scripts que a skill usa
 - `docs/patterns-log.md`: o registro de todas as regras e correções
 
 ---
@@ -20,8 +19,9 @@ Premiere. O Claude para num checkpoint ao fim de cada etapa para você revisar.
 Abra o Claude Code e cole:
 
 > Instale a skill de https://github.com/Hoffalo/brasa-ensina-video-skill. Clone em
-> `~/.claude/skills/brasa-ensina-video`, copie `tools/ae-mcp-bridge` para `~/Documents/ae-mcp-bridge` e me diga o
-> que mais eu preciso configurar segundo o README.
+> `~/.claude/skills/brasa-ensina-video`, copie `tools/ae-mcp-bridge` para `~/Documents/ae-mcp-bridge`, instale
+> `tools/ae-mcp-bridge/mcp-bridge-auto.jsx` na pasta `Scripts/ScriptUI Panels` do After Effects e me diga o que
+> mais eu preciso configurar segundo o README.
 
 ### Opção B: manualmente
 ```bash
@@ -30,8 +30,12 @@ git clone https://github.com/Hoffalo/brasa-ensina-video-skill ~/.claude/skills/b
 ```bash
 cp -r ~/.claude/skills/brasa-ensina-video/tools/ae-mcp-bridge ~/Documents/ae-mcp-bridge
 ```
-Depois registre o MCP do After Effects no seu cliente (Claude desktop: Settings → Developer → Edit Config, dentro
-de `"mcpServers"`) e reinicie o app:
+Depois copie `tools/ae-mcp-bridge/mcp-bridge-auto.jsx` para
+`C:\Program Files\Adobe\Adobe After Effects <versão>\Support Files\Scripts\ScriptUI Panels\` e reinicie o AE.
+
+**Opcional, fallback do AE:** se a ponte não funcionar, ou algum efeito não der certo por ela, o Claude pode oferecer
+o MCP `aftereffects` como alternativa. Para deixá-lo pronto, registre no seu cliente (Claude desktop: Settings →
+Developer → Edit Config, dentro de `"mcpServers"`) e reinicie o app:
 ```json
 "aftereffects": { "command": "npx", "args": ["-y", "@kumoproductions/mcp-aftereffects"] }
 ```
@@ -40,7 +44,8 @@ de `"mcpServers"`) e reinicie o app:
 | Requisito | Para quê |
 |---|---|
 | Premiere Pro com o **servidor MCP do Premiere** e o painel MCP Bridge dele conectado ao Claude Code | o Claude edita a timeline |
-| After Effects 2024–2026 com o **MCP `aftereffects`** registrado (Node.js 24+) e, em Preferences → Scripting & Expressions, "Allow Scripts to Write Files and Access Network" ativado. Para rodar os scripts da casa, o MCP precisa da opção de eval (`AE_MCP_ENABLE_EVAL=1`), que o Claude pede antes | o Claude controla o AE |
+| After Effects com **Window → mcp-bridge-auto.jsx** aberto e "Auto-run commands" marcado; em Preferences → Scripting & Expressions, "Allow Scripts to Write Files and Access Network" ativado | o Claude roda scripts no AE |
+| Opcional: o **MCP `aftereffects`** registrado (Node.js 24+) | fallback do AE, só quando a ponte falhar |
 | Python 3.12 com `faster-whisper` (GPU opcional, funciona na CPU) e `Pillow`; `ffmpeg` no PATH | transcrição, pontos de corte, folhas de contato |
 | Fonte **Lato** (Black nos títulos, Regular/Bold no resto) | tipografia da casa |
 | Biblioteca de SFX em `Documents\Assets Gerais\Sound Effects\` e transições CRT em `Documents\Assets Gerais\THE MASTER BUNDLE\THE MASTER BUNDLE\CRT TRANSITION\NN TR.mp4` (01–15) | etapa 3 |
@@ -70,7 +75,7 @@ quando terminar.
 
 ### Antes da etapa 2: motion graphics
 - Abra o projeto do After Effects do episódio (o `Motions.aep` dele, com uma comp que tenha o fundo da casa e o rig
-  de Null + câmera). Não precisa de painel: o MCP `aftereffects` fala direto com o AE aberto.
+  de Null + câmera) e confira se o **painel mcp-bridge-auto** está aberto e com o auto-run ligado.
 - Avise o Claude quando o seu corte final estiver pronto (ele lê o corte do projeto do Premiere).
 
 O Claude planeja o tempo da apresentadora versus os gráficos, constrói cada comp no estilo THE STANDARD (coluna à
@@ -86,8 +91,9 @@ for preciso aplicar um preset do Premiere.
 **Smooth In/Out Text** nos cards G0), assista ao vídeo e dê o seu feedback.
 
 ### O que é sempre responsabilidade sua
-- Manter o Premiere (com o painel MCP Bridge dele) e o AE abertos. Feche qualquer diálogo do AE (fontes ou mídias
-  faltando, recuperação de crash): enquanto houver um aberto, o MCP do AE não consegue rodar nada.
+- Manter o Premiere e o AE abertos com os painéis ponte rodando. Se o AE reiniciar, reabra o painel (comandos parados
+  em "pending" significam que o painel não está rodando). Feche qualquer diálogo do AE (fontes ou mídias faltando)
+  que trave a ponte.
 - Importar as comps do AE no Premiere e aplicar os presets de efeito. O Claude coloca marcadores para isso.
 - Depois de reiniciar o computador ou o AE, não salvar uma janela antiga do AE por cima do trabalho do Claude.
 - **Dar feedback à vontade.** Cada correção vira uma regra nesta skill (`references/` + `docs/patterns-log.md`) na

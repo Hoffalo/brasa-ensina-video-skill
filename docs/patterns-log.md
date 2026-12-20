@@ -464,6 +464,8 @@ Align wooshes by their measured energy PEAK (not file start); trim jingles to ~0
   a lone "É"). rough-cut.md step 6.
 - **Out-of-order recording:** one iPhone file per script block, recorded out of order; the user's transcript was of
   the raw sequence timeline. rough-cut.md steps 2–3. Mixed 30/60 fps → frame-quantized add_to_timeline_batch.
-- **AE MCP switch (user):** the ScriptUI bridge is retired; AE is driven by the `aftereffects` MCP
-  (@kumoproductions/mcp-aftereffects). tooling.md, SKILL.md setup, graphics-build.md, README.
+- **AE MCP (user):** the ScriptUI bridge (run.sh) stays the PRIMARY. The `aftereffects` MCP
+  (@kumoproductions/mcp-aftereffects) is only a fallback, offered when the bridge still fails after the checks or an
+  effect doesn't work through it. tooling.md "AE fallback", SKILL.md setup, README. (Briefly made primary, reverted
+  the same day at the user's request.)
 - **Hagrid banned (user):** Lato Black everywhere (commit 78fec55).

@@ -1,39 +1,24 @@
 # Tooling, APIs and gotchas
 
-## AE: the After Effects MCP (`aftereffects`, @kumoproductions/mcp-aftereffects), in use since 2026-12-20
-The old file bridge (ScriptUI panel `mcp-bridge-auto.jsx` + `run.sh` / `aerun.py` writing `ae_command.json`) is
-RETIRED: the user moved to this MCP and the panel no longer runs. Don't send `ae_command.json` commands or ask for the
-panel. The .jsx/.py scripts in `tools/ae-mcp-bridge/scripts/` (mirrored in `~/Documents/ae-mcp-bridge/scripts/`) are
-still the house library; only the way they are launched changed.
-- **Setup (user side):** registered in the Claude desktop config as `"aftereffects": {"command": "npx", "args":
-  ["-y", "@kumoproductions/mcp-aftereffects"]}`. Needs Node.js 24+, AE 2024–2026, and AE → Preferences → Scripting &
-  Expressions → "Allow Scripts to Write Files and Access Network" ON. No AE panel. It talks to AE through a mailbox
-  folder in the user's temp dir (file IPC). The app must be restarted after editing the config.
-- **First call of a session:** `ae_context` (project state, active comp, selected layers, AE.* helpers, ES3 rules,
-  undo contract), then `ae_catalog` to get the exact `ae_do` operation names and arguments. Write the names you use
-  into this file the first time you see them; they are discovered at runtime, not documented upfront.
-- **Tools:** inspect = `ae_project_info`, `ae_comp_info`, `ae_layer_info`, `ae_version_info`, `ae_context`;
-  document = `ae_save_project`, `ae_project_export_json`, `ae_project_import_json`; render = `ae_render_frame`
-  (frames to PNG; replaces `shots.sh` / `frames_x.jsx` / saveFrameToPng); operations = `ae_catalog` + `ae_do`
-  (atomic ops such as `layer.*`, `keyframe.*`, `project.open`, `project.merge`, `instance.list`, `instance.dialogs`,
-  `instance.dismiss_dialog`). Every tool takes an optional `instance`.
-- **Running the house scripts (art.jsx, ops.jsx, fixskew.jsx...):** arbitrary ExtendScript is OFF by default
-  (`AE_MCP_ENABLE_EVAL` unset). If a step needs a script, check `ae_catalog` for an eval/run-script operation. If it is
-  disabled, ASK the user whether to set `"env": {"AE_MCP_ENABLE_EVAL": "1"}` on the server (it lets scripts touch files
-  and processes on the whole computer, so it is their call); never work around it. Otherwise build with `ae_do` ops.
-  The scripts still read their config from a `$.global.X = {...}` line: prepend that line (ASCII, `json.dumps(...,
-  ensure_ascii=True)`) and `$.evalFile` the script, as the old wrapper did.
-- **Errors:** `DIALOG_OPEN` = a modal dialog is up in AE (missing fonts/footage, crash recovery). List it with
-  `instance.dialogs` and ask the user before dismissing anything. `NO_INSTANCE` = several AE instances are live and none
-  was named: pass `instance`. A killed AE can leave a crash dialog on the next launch that blocks every call.
-- **Check you are driving the AE the user SEES** (`instance.list` / `ae_project_info` path) before editing: on Bolsas
-  EUA an older copy of the .aep was open while the timeline linked another one.
-- Back up the .aep before a batch of changes (`<name> (backup antes <step>).aep`); `ae_save_project` after each
-  verified batch. Read-only mode exists (`AE_MCP_READONLY=1`) for audits.
-- **Not tested end to end yet** (added the day it was installed, before its tools reached the session). Log every
-  surprise here.
-
-## ExtendScript gotchas (apply to any script run in AE)
+## AE (ExtendScript through the bridge)
+- **Bridge:** `~/Documents/ae-mcp-bridge/run.sh <script> [undo]`. It writes `ae_command.json` (runScriptFile) and
+  waits for `ae_mcp_result.json`. The MCP server's allowlist blocks runScriptFile, which is why run.sh exists. Pass
+  the script name relative to `scripts/` (not "scripts/x.jsx").
+- **Check the bridge runs in the AE the user SEES.** After an AE restart an old windowless AfterFX.exe can keep the
+  panel alive. Edits then land there, invisible to the user, and their save of the stale project would overwrite
+  yours. Check `Get-Process AfterFX | select Id,StartTime,MainWindowTitle`; if more than one has the project, ask
+  the user. Never let them save the stale window. (A windowless AfterFX started by Premiere is the Dynamic Link
+  server; leave that one alone.)
+- **Commands stuck at "pending"** = the bridge panel is not processing (e.g. after AE/PC restart). Check in order:
+  (1) Window → mcp-bridge-auto.jsx open, "Auto-run commands" ticked; (2) the panel log shows only the two startup
+  lines and `ae_mcp_result.json` is older than the AE start → the panel never read the file: Edit → Preferences →
+  Scripting & Expressions → "Allow Scripts to Write Files and Access Network" must be ON (it can reset after crashes),
+  then close and reopen the panel; (3) "Check for Commands Now" bypasses the timer if it was dropped.
+  (4) If the manual button works but the timer never fires (seen after AE restarts): ask the user to run
+  **File → Scripts → Run Script File → `Documents/ae-mcp-bridge/mcp_poll_start.jsx`** once per session. It schedules
+  the standalone poller `mcp_poll.jsx` on AE's main timer (handles runScriptFile). The working-copy panel now also
+  schedules that poller; installing it in Program Files needs admin. aerun.py may time out while waiting; the
+  command still runs once the panel/poller picks it up, so read `ae_mcp_result.json` before retrying.
 - **A shape rect of height 0 breaks evaluation** ("invalid numeric result (divide by zero?)" on any later read of that
   layer). Use 0.1 for a single-line rectangle.
 - **Check that AE has the .aep that Premiere links to** before editing: list the timeline clips' media paths in
@@ -52,18 +37,38 @@ still the house library; only the way they are launched changed.
   canvases, so space them by rendered pixels.
 - **Undo is unreliable:** scripted Edit>Undo (executeCommand 16) doesn't work dependably. Restore damaged comps from
   a backup .aep instead.
-- **Importing another .aep (merge) can open a modal dialog** (missing footage / fonts) that blocks AE: calls fail
-  with `DIALOG_OPEN`. Use `project.merge` / `project.open` (they skip the missing-files warning) and ask the user to
-  dismiss any other dialog.
+- **Importing another .aep (merge) can open a modal dialog** (missing footage / fonts) that blocks the bridge: the
+  command stays "running" and aerun.py prints TIMEOUT. Ask the user to dismiss the dialog; the script then finishes.
 - **Template layers can START late** (a Null that begins at 0.88 s): probing before it exists measures the wrong
   camera. `_dupcomp.jsx` now pulls Null/Camera/BG in-points to 0.
-- **Never use the Render Queue from a script** (it crashed AE). Render checks with `ae_render_frame`; if it stalls,
-  wait and retry.
+- **Never use the Render Queue from a script** (it crashed AE). Use saveFrameToPng (`frames_x.jsx` via `shots.sh`);
+  if it stalls, wait and retry.
 - **Margin fitting:** lowering the camera zoom scales every 3D layer's screen offset uniformly; scale 2D layers about
   the centre by the same factor. Only count layers mostly on screen. Exclude tall scrolling content.
 - **Text edits that reflow:**
   - Capitalising a word can push a justified line into a wrap; re-check widths.
   - Split-sentence padding must be re-measured after any font change.
+
+## AE fallback: the `aftereffects` MCP (@kumoproductions/mcp-aftereffects)
+The bridge above is ALWAYS the primary. Offer this MCP to the user (don't switch silently) only when the bridge still
+fails after the checks above, or when an effect/operation doesn't work or doesn't make sense through the bridge
+scripts. Return to the bridge as soon as it works again.
+- **Setup (user side):** in the Claude desktop config, inside `"mcpServers"`: `"aftereffects": {"command": "npx",
+  "args": ["-y", "@kumoproductions/mcp-aftereffects"]}`, then quit and reopen the app. Needs Node.js 24+, AE 2024–2026,
+  and "Allow Scripts to Write Files and Access Network" ON. No AE panel: it uses file IPC through a mailbox folder in
+  the user's temp dir.
+- **First calls:** `ae_context` (project state, AE.* helpers, ES3 rules, undo contract), then `ae_catalog` for the exact
+  `ae_do` operation names (discovered at runtime; write the ones you use here).
+- **Tools:** inspect `ae_project_info`, `ae_comp_info`, `ae_layer_info`, `ae_version_info`, `ae_context`; document
+  `ae_save_project`, `ae_project_export_json`, `ae_project_import_json`; render `ae_render_frame` (PNG frames);
+  operations `ae_catalog` + `ae_do` (`layer.*`, `keyframe.*`, `project.open`, `project.merge`, `instance.list`,
+  `instance.dialogs`, `instance.dismiss_dialog`). Every tool takes an optional `instance`.
+- **House .jsx scripts through it:** arbitrary ExtendScript is OFF by default. Enabling it
+  (`"env": {"AE_MCP_ENABLE_EVAL": "1"}`) lets scripts touch files and processes on the whole computer: ask the user,
+  never turn it on yourself. Without it, use `ae_do` ops.
+- **Errors:** `DIALOG_OPEN` = a modal dialog is up (list with `instance.dialogs`, ask before dismissing);
+  `NO_INSTANCE` = several AE instances live, pass `instance`.
+- Not tested end to end yet: log every surprise here.
 
 ## Premiere MCP
 - Call `verify_premiere_connection` first. The catalog is reached via `search_tools` (query or regex `pattern`) +
