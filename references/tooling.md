@@ -19,6 +19,13 @@
   the standalone poller `mcp_poll.jsx` on AE's main timer (handles runScriptFile). The working-copy panel now also
   schedules that poller; installing it in Program Files needs admin. aerun.py may time out while waiting; the
   command still runs once the panel/poller picks it up, so read `ae_mcp_result.json` before retrying.
+- **Panel missing from the Window menu (seen 2026-12-20, after an AE update to a new version):** the ScriptUI panel is
+  installed per AE version, so a new AE has no `mcp-bridge-auto.jsx` in Window. Fix now: **File → Scripts → Run Script
+  File… → `Documents\ae-mcp-bridge\mcp-bridge-auto.jsx`** (opens as a floating window that works the same), tick
+  "Auto-run commands", and re-check Preferences → Scripting & Expressions → "Allow Scripts to Write Files and Access
+  Network" (a new version resets it). Permanent fix (user, needs admin): copy the .jsx into
+  `C:\Program Files\Adobe\Adobe After Effects <version>\Support Files\Scripts\ScriptUI Panels\` and restart AE.
+  The `aftereffects` fallback MCP has no panel at all, so don't look for one for it.
 - **A shape rect of height 0 breaks evaluation** ("invalid numeric result (divide by zero?)" on any later read of that
   layer). Use 0.1 for a single-line rectangle.
 - **Check that AE has the .aep that Premiere links to** before editing: list the timeline clips' media paths in
