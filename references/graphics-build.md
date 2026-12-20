@@ -1,7 +1,8 @@
 # Step 2: building graphics in AE
 
-All scripts are in `~/Documents/ae-mcp-bridge/scripts/` and run through `run.sh <script> [undoName]`. Each script
-reads its config from a `$.global.X = {...}` line. Generate a small wrapper .jsx (`$.global.X=<json>;$.evalFile(...)`)
+All scripts are in `~/Documents/ae-mcp-bridge/scripts/` and run in AE through the `aftereffects` MCP (tooling.md:
+needs its eval option; the old `run.sh` bridge is retired). Each script reads its config from a `$.global.X = {...}`
+line. Generate a small wrapper .jsx (`$.global.X=<json>;$.evalFile(...)`)
 with Python using `json.dumps(ensure_ascii=True)`. **Never put raw UTF-8 in a .jsx**; accents must go in as \u
 escapes, or the text turns to gibberish.
 
@@ -30,13 +31,13 @@ escapes, or the text turns to gibberish.
    - `centercam.jsx` (MCP_CC `{comp, t, keys, x}`) centres content at a rest.
    - Small fixes: `_nudge.jsx` (NUDGE `{comp, name, dx, dy}`) and `fadeout.jsx`.
 8. **Text and box passes** on older comps: `lib_textbox.jsx` (per-comp SPEC table), `deitalic.jsx`, `prefixnum.jsx`.
-9. **Verify:** `shots.sh TAG "<comp>" t1 t2 ...` renders frames and a contact sheet into `frames/`. Check every ~1 s
+9. **Verify:** `ae_render_frame` renders the frames (then build a contact sheet with `sheet.py`). Check every ~1 s
    over the USED range, including openings, every move and rest, and the end.
 10. Save (`app.project.save()`) after each verified batch.
 
 ## General-purpose tools (added on bolsas eua)
-- `aerun.py <script.jsx> <GLOBAL> '<json>'` writes an ASCII-escaped wrapper and runs it through the bridge (Python,
-  no WSL bash issues).
+- Script wrapper: prepend `$.global.<GLOBAL>=<json.dumps(cfg, ensure_ascii=True)>;` and `$.evalFile` the script
+  (what the retired `aerun.py` did), then run it through the `aftereffects` MCP.
 - `bbox.jsx` (BB `{comp, t:[...], layers?}`) → screen + world bounds per layer and `k` (world units per screen px on
   that layer's plane). Lay out in SCREEN px, convert with k. AV layers report their full canvas: measure logos from
   a rendered frame instead (non-green pixels).
@@ -182,7 +183,8 @@ LINE 2"}}`, which centre-justifies
   (The first version used a push-in + drift and then per-card "snappy" shots; both were rejected by the user.)
 - **AE quirk:** a Glow on a 3D Lato subtitle made it vanish on some frames (it rendered only once the glow was
   off). Glow goes on the TITLE only.
-- **saveFrameToPng warm-up:** the first 1–2 frames of each `shots.sh` run can come out black. Put a throwaway frame
+- **Render warm-up:** the first 1–2 frames of a render run can come out black (seen with saveFrameToPng; check
+  whether `ae_render_frame` does it too). Put a throwaway frame
   first, and never judge a comp from the first frame of a run.
 - **A shape layer left rotated on Y gets clipped by AE along a straight vertical line** (OA4 checklist panel, its
   children were not clipped). Animated panels must END flat (rotation 0); keep life with a gentle position float.

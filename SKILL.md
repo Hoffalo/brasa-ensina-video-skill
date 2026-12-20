@@ -1,7 +1,8 @@
 ---
 name: brasa-ensina-video
 description: >
-  Produce a BRASA Ensina YouTube episode end to end in Premiere Pro + After Effects. Covers the rough cut from raw
+  Produce a BRASA Ensina YouTube episode (or any BRASA videoaula cut the same way, e.g. the trilhas de Gente e
+  Gestão / GG) end to end in Premiere Pro + After Effects. Covers the rough cut from raw
   talking-head footage + script, the house-style motion graphics in AE, then SFX, CRT transitions and preset markers in
   Premiere. Use whenever the user asks to make, cut, edit, animate or finish a BRASA Ensina video (or any step of
   one: "rough cut", "motion graphics", "SFX/transitions"), or to fix BRASA Ensina graphics in an existing .aep.
@@ -11,7 +12,9 @@ description: >
 
 Three steps, each ending in a CHECKPOINT where you STOP and wait for the user. Never run past a checkpoint.
 
-**Inputs from the user:** raw footage (Canon `T19A57xx.MOV`), the script (PDF), optionally a transcription.
+**Inputs from the user:** raw footage (Canon `T19A57xx.MOV`, or iPhone `IMG_xxxx.MOV`), the script (PDF), optionally
+a transcription. Videos that are not BRASA Ensina (e.g. trilhas de GG) follow the same workflow without the BRASA
+Ensina vinheta/branding.
 **One .aep per episode:** if graphics for the episode live in other .aep files, merge them into the episode .aep
 (import project → keep the comps + dependencies → rename, e.g. "G38m …") and tell the user to re-link those clips.
 **Episode folder:** `Documents\Projetos\BRASA\BRASA Ensina\<episode>\` holds the .prproj, the episode's own .aep (every
@@ -28,9 +31,11 @@ Read the reference file for a step before starting it:
 | Any step: tools, APIs, gotchas | [references/tooling.md](references/tooling.md) |
 
 ## Setup (check once per session)
-- **AE bridge:** AE open with the "mcp-bridge-auto" ScriptUI panel running. Run scripts with
-  `~/Documents/ae-mcp-bridge/run.sh <script.jsx> [undoName]`; scripts live in `~/Documents/ae-mcp-bridge/scripts/`.
-  If the bridge doesn't answer, ask the user to open the panel. Don't work around it.
+- **AE: the `aftereffects` MCP** (@kumoproductions/mcp-aftereffects; since 2026-12-20). Start with `ae_context` and
+  `ae_catalog`, render checks with `ae_render_frame`, save with `ae_save_project`. The old ScriptUI bridge
+  (`run.sh` / `ae_command.json`) is retired: never use it. Running the house .jsx scripts needs the server's eval
+  option; if it is off, ask the user (tooling.md). If the MCP's tools are missing, tell the user (the Claude app must
+  be restarted after adding it to the config); don't work around it.
 - **Premiere MCP:** `verify_premiere_connection` first. Most tools are reached via `search_tools` + `invoke_tool`;
   `execute_extendscript` is available for bulk operations.
 - **Python:** `C:/Users/lolo/AppData/Local/Programs/Python/Python312/python.exe` (faster-whisper on the GPU, pypdf).
@@ -47,8 +52,12 @@ Keep only real, on-camera, projected takes of each script line, cut tight, as a 
 - **Whole sentences, never clipped short (user, Onde aplicar):** keep each sentence complete in ONE clip, natural
   lead-in and tail included. Do not stitch a sentence from fragments, and do not end a clip early because the next
   clip repeats the end of the sentence. Clarity and fluidity beat tightness. When in doubt, extend the clip.
-- Whisper word times are NOT cut points. Snap to the audio energy: IN at voice onset, OUT 0.10–0.25 s after the
-  last voiced sound. Split lines to remove breaths and pauses.
+- Whisper word times are NOT cut points. Snap to the audio energy: IN at voice onset, OUT ~0.08 s after the
+  last voiced sound.
+- **Cut every breath (user, 2026-12-20):** inside each clip, every breath or dead-air gap between phrases goes
+  (`breaths.py`, rough-cut.md 6b): a gap >= 0.45 s, or >= 0.25 s with breath noise, is cut keeping ~0.08 s after the
+  last word and ~0.05 s before the next. On the waveform a breath is a low flat bar (~20 dB under the voice) that may
+  rise slightly. Shorter gaps stay.
 
 **STOP.** Hand over the sequence plus a notes file (source of each line, weakest choices). The user re-trims and adds
 the vinheta and music. Afterwards, study their changes (`pp_seq.py`, `edges.py`) and log what they corrected.

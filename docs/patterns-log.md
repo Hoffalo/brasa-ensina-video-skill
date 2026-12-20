@@ -453,3 +453,17 @@ Align wooshes by their measured energy PEAK (not file start); trim jingles to ~0
 - **Standard locked (user, 2026-10-14):** "beautiful, make sure the skill reflects this kind of animation and layout style, be specific". graphics-style.md THE STANDARD rewritten as an exact spec (layout numbers, type table, cards, visuals, camera choreography, parallax, glow, verification, a 10-item mistakes list); conflicting old camera/glow notes marked LEGACY; graphics-build art-builder notes corrected; SKILL.md rule 14 points to it.
 - **Justify (user, 2026-10-14, Bolsas EUA):** "the texts in this video's motion graphics aren't justified". All real paragraphs were already justified boxes; the unjustified ones were sentences built from separate point layers (G38m need/merit descriptions, G39 'US$ 7 mil...' + 'dependendo...'). New mergejust.jsx merges them into one justified box keeping highlights and the speech-synced reveal (word animator), original line breaks and column width/scale. Bridge: commands stuck pending until the file-access preference/panel were reset; AE first had an older .aep copy open. graphics-build.md + tooling.md.
 - **G35 join (user, 2026-10-14, BRASA Ensina Motions.aep):** "the two boxes on the left look weird, join them and add a separator gracefully". Box 1 (heading) widened to the table's width and grows with each table row reveal; table outer border off; the old box bottom stays as the separator; doubled row line made single and full width; both columns share top/bottom. Rule in graphics-style.md §6b. Bridge: timer dead after restart -> mcp_poll_start.jsx + mcp_poll.jsx (tooling.md).
+
+## 2026-12-20: trilhas de GG videoaula (videoaula organizacao)
+- **Breaths (user):** "cut breaths too; on the waveform a breath is a flat little bar, maybe slightly rising". Compared
+  my CORTE v1 (22 clips, 7:29) with Lorenzo's hand edit (77 clips, 7:07): he removed 60 breath/pause gaps, keeping
+  ~0.08 s after the last word and ~0.05 s before the next. Breath = peak ~17 dB under the speech median, ~5 dB over
+  the floor, noise-like (flatness ~0.35), gap median 0.55 s. Rule + new `scripts/breaths.py` (gap >= 0.45 s, or
+  >= 0.25 s with >= 0.1 s breath noise); precision 0.70 / recall 0.71 against his cut. rough-cut.md 6b, SKILL.md.
+- **Tails (user, same edit):** he trimmed my 0.18 s clip tails to ~0.08 s, and removed mid-block lead-ins ("Bom,",
+  a lone "É"). rough-cut.md step 6.
+- **Out-of-order recording:** one iPhone file per script block, recorded out of order; the user's transcript was of
+  the raw sequence timeline. rough-cut.md steps 2–3. Mixed 30/60 fps → frame-quantized add_to_timeline_batch.
+- **AE MCP switch (user):** the ScriptUI bridge is retired; AE is driven by the `aftereffects` MCP
+  (@kumoproductions/mcp-aftereffects). tooling.md, SKILL.md setup, graphics-build.md, README.
+- **Hagrid banned (user):** Lato Black everywhere (commit 78fec55).

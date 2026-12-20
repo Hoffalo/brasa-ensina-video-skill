@@ -83,7 +83,7 @@ Baselines: everything is aligned by the text layer ORIGIN (baseline), never by g
   it, and its old bottom edge stays behind as the separator (no pop). Side-by-side boxes share top and bottom edges.
 
 ## 7. Verify before showing (every comp)
-- Render with throwaway warm-up frames first (the first 1–2 frames of a `shots.sh` run come out black/incomplete),
+- Render with throwaway warm-up frames first (the first 1–2 frames of a render run can come out black/incomplete),
   then: the title shot (~1.0 s), mid-move, just after the move, and the fully built end frame.
 - Check each frame: left edges shared and on the 150 px line, nothing within the margins, nothing peeking from
   off-screen, labels centred in label cards, baselines equal across sibling cards, no empty frame while waiting.
