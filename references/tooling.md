@@ -139,6 +139,6 @@ empty). Route used for Trilhas GG (2026-12-21):
    with one text layer per block (sequence-sized comp, so it sits at 100 %). Style the user asked for: Lato Italic
    (`Lato-Italic`), white, black 4 px border = AE stroke 8 under the fill. Bottom-anchored at 1365 px in a 1440 frame
    (2560x1440: size 66) to stay under the graphics' bottom labels. Import with `importAEComps` and place
-   on a new top video track over the whole sequence.
+   on the track ABOVE the motions and BELOW the vinhetas (layer-order rule in sfx-transitions.md).
    - Rebuilds reuse the same comp (layers cleared), so the Dynamic Link stays valid. After a rebuild Premiere keeps
      showing the cached render until `projectItem.refreshMedia()` is called on the comp's item.

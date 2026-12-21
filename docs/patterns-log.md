@@ -485,3 +485,6 @@ Align wooshes by their measured energy PEAK (not file start); trim jingles to ~0
 - **Trilhas GG placement (2026-12-20):** user: no reimport needed, Dynamic Link updates the comps. Sequence was
   2560x1440, so graphics scale = seq width / comp width (133.333 % comps, 66.667 % G0). New planner
   plan_trilhas_org.py; 17 graphics, 22 TRs, 92 SFX on A3 (vinheta track reused) + A4–A5, 6 G0 preset markers.
+- **Captions vs motions vs vinheta (user, 2026-12-21):** captions always over the motions, both vinhetas always over
+  the captions. Resiliência layout V1 host / V2 motions / V3 TRs / V4 captions / V5 vinheta. Generic Step-3 planner
+  `plan_trilhas.py` (plan JSON from the graphics build). Removing a linked vinheta video deleted its audio: disable it.

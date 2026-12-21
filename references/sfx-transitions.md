@@ -22,6 +22,12 @@ identical (same files, times, in-points, 0 dB) and make only the reveal unique:
 - **Follow the user's existing layout when the cut already has one** (bolsas eua: V1 host, V2 graphics + cards,
   V3 vinheta, V4 CRT TRs, A1 voice, A3 vinheta, A4 music, SFX on new A5–A7). The list below is the default.
 
+- **Layer order with captions (user rule, 2026-12-21): CAPTIONS ABOVE THE MOTIONS, VINHETAS ABOVE EVERYTHING.**
+  The captions show over every graphic and G0 card, and both vinhetas (opening and closing) always cover the
+  captions. Trilhas GG layout: V1 host, V2 motions + G0 cards, V3 CRT TRs, V4 captions comp, V5 vinhetas.
+  If the user's vinheta sits on a low track, put a copy on the top track (linkAudio false) and DISABLE the old video
+  item (`trackItem.disabled = true`) instead of removing it: removing a linked item also deletes its audio, and
+  `audioTrack.overwriteClip(item)` with an AV item drops the linked video back on a low track too.
 - V1 interview.
 - V2 adjustment layer + vinheta.
 - **V3 graphics** (Normal blend).
@@ -63,8 +69,8 @@ identical (same files, times, in-points, 0 dB) and make only the reveal unique:
 8. `save_project`. Report: counts, the markers to act on, fixes made, open questions, and the share of runtime under
    graphics.
 
-- **Trilhas GG template:** `scripts/plan_trilhas_org.py <dir with art_T*.json> <ids.json> <out.json>` plans the
-  whole step from the ART configs (visits, G0 cards, one camera move per comp, CRT TRs + glitches, track stacking that
+- **Trilhas GG template:** `scripts/plan_trilhas.py plan.json ids.json out.json` (generic; `plan_trilhas_org.py` was
+  the first, hard-coded version) plans the whole step from the ART configs (visits, G0 cards, one camera move per comp, CRT TRs + glitches, track stacking that
   reuses the vinheta's audio track). Import SFX/TRs with `app.project.importFiles` into bins "sfx"/"transicoes" first
   and write their nodeIds to ids.json. `export_frame` needs a backslash Windows path (forward slashes fail).
 
