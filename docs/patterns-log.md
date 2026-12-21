@@ -497,3 +497,12 @@ Align wooshes by their measured energy PEAK (not file start); trim jingles to ~0
 - New generic snap script snap_takes.py (plan.json + Premiere transcript), replaces per-video snap_*.py.
 - Footage 1280x720 in a 2560x1440 / 60 fps sequence: scale 200 on every V1 clip after add_to_timeline_batch; 30 fps
   quantised source times leave 66 one-frame (1/60) gaps that the close-gap pass fixes.
+
+## 2026-12-21 · Pitch BRASA motions, placement and captions
+- Motions planned on the user's edited cut (vinheta + music), 9 comps + 10 G0 cards, ~33 % of runtime.
+- Placement with plan_trilhas.py: 54 video items, 135 SFX on A3–A5 (A3 shares with the vinheta audio), 29 CRT TRs.
+- Copying the vinhetas to V5 with add_to_timeline_batch (linkAudio false) deleted the original vinheta audio on A3;
+  restored with audioTrack.overwriteClip and disabled the extra video (sfx-transitions.md).
+- Captions: transcript mapped onto the cut (raw JSON words → clip in-points), split into sentences, corrected,
+  build_prtranscript.py → 275 one-line blocks → mk_captions.jsx. Short words at breath-cut edges can be missing from
+  the mapped transcript (ASR timing drift); add them back in the corrected text and list them to check.

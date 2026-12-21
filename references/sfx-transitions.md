@@ -28,6 +28,11 @@ identical (same files, times, in-points, 0 dB) and make only the reveal unique:
   If the user's vinheta sits on a low track, put a copy on the top track (linkAudio false) and DISABLE the old video
   item (`trackItem.disabled = true`) instead of removing it: removing a linked item also deletes its audio, and
   `audioTrack.overwriteClip(item)` with an AV item drops the linked video back on a low track too.
+  `add_to_timeline_batch` with `linkAudio:false` is NOT safe either: Premiere first lays the copy's audio on the
+  audio track of the same index, overwriting the original vinheta audio there, and the tool then deletes that new
+  audio ("unlinkedAudioRemoved": 2), so the vinheta sound is gone (Pitch BRASA, 2026-12-21). Check the vinheta audio
+  right after the copy; restore it with `audioTrack.overwriteClip(vinhetaItem, t)` (its video lands on the video
+  track of the same index, here V3: disable it) and confirm V1/V2 are unchanged by comparing a clip signature.
 - V1 interview.
 - V2 adjustment layer + vinheta.
 - **V3 graphics** (Normal blend).
