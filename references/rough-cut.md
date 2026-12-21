@@ -26,6 +26,9 @@ Goal: one clean jump-cut stringout on V1/A1 that follows the script, using only 
    - Check whether the host is on camera with face crop sheets (`gaze.py`). Practice looks like leaning toward the
      computer, head low in frame, eyes down. Also reject takes with long internal pauses (ffmpeg silencedetect),
      odd delivery, or distracting gestures.
+5b. **Identical files.** The raw sequence can hold the same file twice under two names (IMG_2914(1).mov and
+   IMG_2914.mov on Pitch BRASA). Two "takes" with identical length and loudness are a duplicate: check with `cmp`
+   before treating them as a retake; the ASR can transcribe the same audio slightly differently.
 6. **Cut points.** Whisper word timings drift 0.3–1 s; use them only to find the region, then snap to the energy
    envelope (`edges.py`).
    - IN at voice onset (0–0.05 s before).
@@ -39,6 +42,9 @@ Goal: one clean jump-cut stringout on V1/A1 that follows the script, using only 
    - Drop throat-clearing lead-ins ("Bom,", "Agora,", "Ok,", a lone "É") when the line works without them, also in
      the MIDDLE of a block, not only at the start of a take.
    - Keep extra natural lines that strengthen the script.
+   With a Premiere transcript of the raw sequence, write `plan.json` (take start on the sequence + keep ranges, or
+   `"all"` for a whole take) and run `python scripts/snap_takes.py plan.json transcript.json wav_dir cuts.json`
+   (generic version of snap_res.py; used on Pitch BRASA).
 6b. **Cut every breath (user rule, 2026-12-20).** After the takes are chosen, remove the breaths and dead air
    between phrases inside each clip, so the cut has a jump at every breath. Run
    `python scripts/breaths.py cuts.json <media_dir> cuts_breaths.json` and build the sequence from its `clips`.

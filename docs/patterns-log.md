@@ -488,3 +488,12 @@ Align wooshes by their measured energy PEAK (not file start); trim jingles to ~0
 - **Captions vs motions vs vinheta (user, 2026-12-21):** captions always over the motions, both vinhetas always over
   the captions. Resiliência layout V1 host / V2 motions / V3 TRs / V4 captions / V5 vinheta. Generic Step-3 planner
   `plan_trilhas.py` (plan JSON from the graphics build). Removing a linked vinheta video deleted its audio: disable it.
+
+## 2026-12-21 · Pitch BRASA rough cut
+- Raw sequence had IMG_2914(1).mov and IMG_2914.mov: byte-identical files, not a retake. Check with cmp before
+  choosing between "takes" of identical length and loudness (rough-cut.md 5b).
+- Script was in a Google Doc tab the Drive connector could not read (shortcut target "not found"); read it in Chrome
+  by opening the doc tab and taking the page text / screenshots.
+- New generic snap script snap_takes.py (plan.json + Premiere transcript), replaces per-video snap_*.py.
+- Footage 1280x720 in a 2560x1440 / 60 fps sequence: scale 200 on every V1 clip after add_to_timeline_batch; 30 fps
+  quantised source times leave 66 one-frame (1/60) gaps that the close-gap pass fixes.
