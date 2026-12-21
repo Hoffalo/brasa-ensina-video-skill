@@ -210,6 +210,15 @@ LINE 2"}}`, which centre-justifies
 - `mk_g0_trilhas.jsx` (G0 `{cards:[{name, text}]}`) builds G0 cards from scratch: 3840x2160, Lato Black 170 yellow,
   yellow 10 px box with the dark-blue fill at 78 %, no glow.
 - Driver used for videoaula organizacao: VM-side `artrun.py cfg.json` (writes the ASCII `$.global.ART` wrapper).
+- Step-2 planning from the user's edited cut (Pitch BRASA, 2026-12-21): dump V1 (name, start, end, inPoint) from the
+  sequence, map every transcript word (raw-sequence time - take start = source time) onto it, then write ONE plan
+  script with visits in SEQUENCE time (`plan_pitch_motions.py` on the VM bridge): it converts to comp time
+  (seq - first visit start), sets m0, writes the ART configs, the RIG/G0 lists and `visits.json` for Step 3.
+- **Column height:** in a `head` comp every card takes the height of the tallest one. Four head items where one
+  had two lines put the last card at ~1060 px (out of the safe area); keep at most one line per item when there
+  are four items, or split the comp.
+- **G0 width:** mk_g0_trilhas logs the text width; over ~3300 px (of 3840) shorten the text ("VOLTAM, IMPACTAM,
+  TRANSFORMAM" 3516 px became "LIDERANÇAS QUE VOLTAM" 2548 px).
 
 ## Justifying sentences built from fragments: `mergejust.jsx` (Bolsas EUA, 2026-10-14)
 - A multi-line sentence assembled from separate point-text layers (one per highlight word or per spoken chunk)
